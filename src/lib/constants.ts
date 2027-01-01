@@ -7,10 +7,14 @@
  */
 export const CONTACT = {
   city: "Ставрополь",
-  phoneDisplay: "+7 (918) 641-24-80",
-  phoneHref: "tel:+79186412480",
-  phoneRaw: "79186412480",
+  phoneDisplay: "+7 (905) 440-48-48",
+  phoneHref: "tel:+79054404848",
+  phoneRaw: "79054404848",
   telegram: "https://t.me/remont_byt_stavropol",
+  // MAX: ссылка на личный профиль вида https://max.ru/u/КОД.
+  // Как получить: приложение MAX → Профиль → QR-код → «Скопировать ссылку» — и вставить сюда вместо заглушки.
+  // По номеру телефона ссылка в MAX не строится (номер специально не связан с публичным URL).
+  maxProfile: "https://max.ru/u/ВСТАВЬТЕ_КОД_ПРОФИЛЯ",
   telegramHandle: "@remont_byt_stavropol",
   hours: "Ежедневно, 08:00–22:00",
   scheduleNote: "Без выходных · выезд в день обращения",
@@ -27,6 +31,27 @@ export const SERVICE_COST_NOTE =
 export function whatsappLink(text?: string) {
   const base = `https://wa.me/${CONTACT.phoneRaw}`;
   return text ? `${base}?text=${encodeURIComponent(text)}` : base;
+}
+
+export function maxLink() {
+  return CONTACT.maxProfile;
+}
+
+/** Текст заявки с сайта — для отправки мастеру в WhatsApp/MAX с заполненным сообщением. */
+export function leadMessage(values: {
+  name: string;
+  phone: string;
+  equipment: string;
+  problem?: string;
+}) {
+  const lines = [
+    "Здравствуйте! Заявка с сайта по ремонту техники.",
+    `Имя: ${values.name}`,
+    `Телефон: ${values.phone}`,
+    `Техника: ${values.equipment}`,
+  ];
+  if (values.problem?.trim()) lines.push(`Проблема: ${values.problem.trim()}`);
+  return lines.join("\n");
 }
 
 export const TRUST_ITEMS = [

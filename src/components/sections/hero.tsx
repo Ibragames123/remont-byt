@@ -19,12 +19,13 @@ import {
 import { animate, stagger, type JSAnimation } from "animejs";
 import { CONTACT, whatsappLink } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
+import { MaxIcon } from "@/components/icons/max-icon";
 
-const APPLIANCES: { icon: LucideIcon; label: string }[] = [
-  { icon: WashingMachine, label: "Стиральные машины" },
-  { icon: Refrigerator, label: "Холодильники" },
-  { icon: UtensilsCrossed, label: "Посудомойки" },
-  { icon: CookingPot, label: "Встроенная техника" },
+const APPLIANCES: { icon: LucideIcon; label: string; aria: string }[] = [
+  { icon: WashingMachine, label: "Стиралки", aria: "Ремонт стиральных машин" },
+  { icon: Refrigerator, label: "Холодильники", aria: "Ремонт холодильников" },
+  { icon: UtensilsCrossed, label: "Посудомойки", aria: "Ремонт посудомоечных машин" },
+  { icon: CookingPot, label: "Встройка", aria: "Ремонт встраиваемой техники" },
 ];
 
 export function Hero() {
@@ -174,40 +175,68 @@ export function Hero() {
               data-hero
               className="anime-hidden mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
             >
-              <Button asChild size="lg" className="w-full sm:w-auto">
+              <Button
+                asChild
+                size="lg"
+                className="w-full whitespace-normal px-5 text-[15px] leading-snug sm:w-auto sm:px-7 sm:text-base"
+              >
                 <a href={CONTACT.phoneHref}>
-                  <Phone className="h-[18px] w-[18px]" />
+                  <Phone className="h-[18px] w-[18px] shrink-0" />
                   Вызвать мастера бесплатно
                 </a>
               </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="w-full border-white/25 bg-white/[0.07] text-white backdrop-blur-sm hover:border-cyan-300/40 hover:bg-white/15 sm:w-auto"
-              >
-                <a
-                  href={whatsappLink(
-                    "Здравствуйте! Сломалась бытовая техника, нужен мастер в Ставрополе."
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
+              <div className="grid grid-cols-3 gap-2.5 sm:flex sm:items-center sm:gap-3">
+                <Button
+                  asChild
+                  size="lg"
+                  variant="outline"
+                  className="h-12 border-white/25 bg-white/[0.07] px-2 text-[13px] text-white backdrop-blur-sm hover:border-cyan-300/40 hover:bg-white/15 sm:h-14 sm:px-5 sm:text-sm"
                 >
-                  <MessageCircle className="h-[18px] w-[18px] text-[#4ADE80]" />
-                  WhatsApp
-                </a>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="w-full border-white/25 bg-white/[0.07] text-white backdrop-blur-sm hover:border-cyan-300/40 hover:bg-white/15 sm:w-auto"
-              >
-                <a href={CONTACT.telegram} target="_blank" rel="noopener noreferrer">
-                  <Send className="h-[17px] w-[17px] text-sky-400" />
-                  Telegram
-                </a>
-              </Button>
+                  <a
+                    href={whatsappLink(
+                      "Здравствуйте! Сломалась бытовая техника, нужен мастер в Ставрополе."
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Написать в WhatsApp"
+                  >
+                    <MessageCircle className="h-[18px] w-[18px] shrink-0 text-[#4ADE80]" />
+                    WhatsApp
+                  </a>
+                </Button>
+                <Button
+                  asChild
+                  size="lg"
+                  variant="outline"
+                  className="h-12 border-white/25 bg-white/[0.07] px-2 text-[13px] text-white backdrop-blur-sm hover:border-cyan-300/40 hover:bg-white/15 sm:h-14 sm:px-5 sm:text-sm"
+                >
+                  <a
+                    href={CONTACT.telegram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Написать в Telegram"
+                  >
+                    <Send className="h-[17px] w-[17px] shrink-0 text-sky-400" />
+                    Telegram
+                  </a>
+                </Button>
+                <Button
+                  asChild
+                  size="lg"
+                  variant="outline"
+                  className="h-12 border-white/25 bg-white/[0.07] px-2 text-[13px] text-white backdrop-blur-sm hover:border-cyan-300/40 hover:bg-white/15 sm:h-14 sm:px-5 sm:text-sm"
+                >
+                  <a
+                    href={CONTACT.maxProfile}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Написать в MAX"
+                  >
+                    <MaxIcon className="h-[18px] w-[18px] shrink-0" />
+                    MAX
+                  </a>
+                </Button>
+              </div>
             </div>
 
             <div
@@ -238,6 +267,7 @@ export function Hero() {
                   <a
                     key={item.label}
                     href="#uslugi"
+                    aria-label={item.aria}
                     className="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-white/[0.05] px-3 py-3 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-300/40 hover:bg-white/[0.09]"
                   >
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400/25 to-violet-500/25 text-cyan-200 ring-1 ring-white/10">

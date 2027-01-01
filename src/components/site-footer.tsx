@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MapPin, MessageCircle, Phone, Send, Wrench } from "lucide-react";
 import { CONTACT, FREE_NOTE, whatsappLink } from "@/lib/constants";
+import { MaxIcon } from "@/components/icons/max-icon";
 
 export function SiteFooter() {
   return (
@@ -55,6 +56,16 @@ export function SiteFooter() {
               >
                 <Send className="h-3.5 w-3.5 text-sky-400" />
                 Telegram
+              </a>
+              <a
+                href={CONTACT.maxProfile}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Написать в MAX"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-white/10 px-3 text-xs font-bold text-white transition-colors hover:bg-white/20"
+              >
+                <MaxIcon className="h-4 w-4" />
+                MAX
               </a>
             </div>
           </div>

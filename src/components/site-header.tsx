@@ -5,6 +5,7 @@ import { Menu, MessageCircle, Phone, Wrench, X } from "lucide-react";
 import { CONTACT, whatsappLink } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { MaxIcon } from "@/components/icons/max-icon";
 
 const NAV = [
   { href: "#uslugi", label: "Услуги" },
@@ -51,7 +52,7 @@ export function SiteHeader() {
           </span>
         </a>
 
-        <nav aria-label="Основная навигация" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Основная навигация" className="hidden items-center gap-6 xl:gap-7 lg:flex">
           {NAV.map((item) => (
             <a
               key={item.href}
@@ -115,12 +116,20 @@ export function SiteHeader() {
                   Вызвать мастера
                 </a>
               </Button>
-              <Button asChild variant="outline" className="w-full">
-                <a href={whatsappLink("Здравствуйте! Нужна помощь с бытовой техникой.")} target="_blank" rel="noopener noreferrer">
-                  <MessageCircle className="h-4 w-4" />
-                  Написать в WhatsApp
-                </a>
-              </Button>
+              <div className="grid grid-cols-2 gap-2.5">
+                <Button asChild variant="outline" className="w-full">
+                  <a href={whatsappLink("Здравствуйте! Нужна помощь с бытовой техникой.")} target="_blank" rel="noopener noreferrer">
+                    <MessageCircle className="h-4 w-4" />
+                    WhatsApp
+                  </a>
+                </Button>
+                <Button asChild variant="outline" className="w-full">
+                  <a href={CONTACT.maxProfile} target="_blank" rel="noopener noreferrer" aria-label="Написать в MAX">
+                    <MaxIcon className="h-[18px] w-[18px]" />
+                    MAX
+                  </a>
+                </Button>
+              </div>
             </div>
           </div>
         </nav>
