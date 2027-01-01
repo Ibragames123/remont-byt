@@ -37,23 +37,11 @@ const GREETINGS: Record<
 };
 
 /**
- * Какой дизайн сейчас активен:
- * - ?design=winter|defender|march8|victory|default — ручной просмотр любого варианта (для теста);
- * - иначе по календарю: зима — 1 декабря … 31 января, 23 февраля, 8 марта, 9 мая;
- *   весна / лето / осень — обычный (базовый) дизайн.
+ * Какой дизайн сейчас активен — только по календарю:
+ * зима — 1 декабря … 31 января, 23 февраля, 8 марта, 9 мая;
+ * весна / лето / осень — обычный (базовый) дизайн.
  */
 function resolveVariant(): Variant {
-  const param = new URLSearchParams(window.location.search).get("design");
-  if (
-    param === "winter" ||
-    param === "defender" ||
-    param === "march8" ||
-    param === "victory" ||
-    param === "default"
-  ) {
-    return param;
-  }
-
   const now = new Date();
   const month = now.getMonth() + 1;
   const day = now.getDate();
