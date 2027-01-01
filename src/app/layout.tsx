@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/manrope/wght.css";
 import "./globals.css";
-import { CONTACT, SERVICES } from "@/lib/constants";
+import { CONTACT, FAQ, SERVICES } from "@/lib/constants";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -96,6 +96,14 @@ const structuredData = {
         opens: "08:00",
         closes: "22:00",
       },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: FAQ.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
     },
     {
       "@type": "Service",
