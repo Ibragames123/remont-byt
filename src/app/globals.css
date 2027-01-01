@@ -52,6 +52,33 @@
     --ring: 20 88% 55%;
   }
 
+  /* Лёгкие сезонные оттенки фона (вариант выставляет SeasonalTheme в data-season на <html>).
+     Весна / лето / осень — data-season="default", то есть обычный дизайн без оттенка. */
+  html[data-season="winter"] {
+    --background: 216 45% 94%;
+  }
+  html.dark[data-season="winter"] {
+    --background: 218 48% 8%;
+  }
+  html[data-season="defender"] {
+    --background: 55 30% 93%;
+  }
+  html.dark[data-season="defender"] {
+    --background: 60 22% 9%;
+  }
+  html[data-season="march8"] {
+    --background: 335 45% 95%;
+  }
+  html.dark[data-season="march8"] {
+    --background: 330 32% 10%;
+  }
+  html[data-season="victory"] {
+    --background: 32 50% 93%;
+  }
+  html.dark[data-season="victory"] {
+    --background: 18 38% 9%;
+  }
+
   * {
     @apply border-border;
   }
