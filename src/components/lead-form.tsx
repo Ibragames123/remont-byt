@@ -72,11 +72,11 @@ export function LeadForm() {
 
   if (submitted) {
     return (
-      <div className="rounded-3xl bg-white p-7 text-center shadow-lift sm:p-10">
-        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+      <div className="rounded-3xl bg-card p-7 text-center shadow-lift ring-1 ring-border/60 sm:p-10">
+        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-300">
           <CheckCircle2 className="h-9 w-9" strokeWidth={1.8} />
         </span>
-        <h3 className="mt-5 text-2xl font-extrabold text-ink">Заявка принята</h3>
+        <h3 className="mt-5 text-2xl font-extrabold text-foreground">Заявка принята</h3>
         <p className="mx-auto mt-3 max-w-sm text-[15px] leading-relaxed text-muted-foreground">
           Спасибо! Перезвоню в течение 15 минут, чтобы уточнить адрес и удобное время
           бесплатного выезда и диагностики.
@@ -95,7 +95,7 @@ export function LeadForm() {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="rounded-3xl bg-white p-6 shadow-lift sm:p-8"
+      className="rounded-3xl bg-card p-6 shadow-lift ring-1 ring-border/60 sm:p-8"
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
@@ -110,7 +110,7 @@ export function LeadForm() {
             {...register("name")}
           />
           {errors.name && (
-            <p id="lead-name-error" role="alert" className="mt-1.5 text-xs font-semibold text-red-600">
+            <p id="lead-name-error" role="alert" className="mt-1.5 text-xs font-semibold text-red-600 dark:text-red-400">
               {errors.name.message}
             </p>
           )}
@@ -139,7 +139,7 @@ export function LeadForm() {
             )}
           />
           {errors.phone && (
-            <p id="lead-phone-error" role="alert" className="mt-1.5 text-xs font-semibold text-red-600">
+            <p id="lead-phone-error" role="alert" className="mt-1.5 text-xs font-semibold text-red-600 dark:text-red-400">
               {errors.phone.message}
             </p>
           )}
@@ -172,7 +172,7 @@ export function LeadForm() {
           )}
         />
         {errors.equipment && (
-          <p id="lead-equipment-error" role="alert" className="mt-1.5 text-xs font-semibold text-red-600">
+          <p id="lead-equipment-error" role="alert" className="mt-1.5 text-xs font-semibold text-red-600 dark:text-red-400">
             {errors.equipment.message}
           </p>
         )}
@@ -190,7 +190,7 @@ export function LeadForm() {
           {...register("problem")}
         />
         {errors.problem && (
-          <p role="alert" className="mt-1.5 text-xs font-semibold text-red-600">
+          <p role="alert" className="mt-1.5 text-xs font-semibold text-red-600 dark:text-red-400">
             {errors.problem.message}
           </p>
         )}
@@ -206,13 +206,13 @@ export function LeadForm() {
         />
         <span>
           Согласен(на) на обработку персональных данных в соответствии с{" "}
-          <Link href="/privacy" className="font-semibold text-ink underline underline-offset-2 hover:text-brand">
+          <Link href="/privacy" className="font-semibold text-foreground underline underline-offset-2 hover:text-brand">
             политикой конфиденциальности
           </Link>
         </span>
       </label>
       {errors.consent && (
-        <p role="alert" className="mt-1.5 text-xs font-semibold text-red-600">
+        <p role="alert" className="mt-1.5 text-xs font-semibold text-red-600 dark:text-red-400">
           {errors.consent.message}
         </p>
       )}
@@ -220,7 +220,7 @@ export function LeadForm() {
       {serverError && (
         <p
           role="alert"
-          className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700"
+          className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm font-medium text-red-700 dark:text-red-300"
         >
           {serverError}
         </p>
@@ -239,7 +239,7 @@ export function LeadForm() {
           </>
         )}
       </Button>
-      <p className="mt-3 text-center text-xs font-semibold leading-relaxed text-ink-soft">
+      <p className="mt-3 text-center text-xs font-semibold leading-relaxed text-foreground/80">
         Выезд и диагностика — 0 ₽. Стоимость ремонта мастер назовёт после осмотра.
       </p>
       <p className="mt-2 text-center text-[11px] leading-relaxed text-muted-foreground">

@@ -20,18 +20,27 @@ const ICONS: Record<string, LucideIcon> = {
 
 export function Services() {
   return (
-    <section id="uslugi" className="scroll-mt-20 bg-background py-16 sm:py-24">
-      <div className="container">
+    <section id="uslugi" className="relative scroll-mt-20 overflow-hidden py-16 sm:py-24">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-40 top-24 h-[380px] w-[380px] rounded-full bg-violet-500/10 blur-[110px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-40 bottom-24 h-[340px] w-[340px] rounded-full bg-cyan-400/10 blur-[110px]"
+      />
+      <div className="container relative">
         <Reveal>
           <div className="max-w-2xl">
-            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-brand sm:text-[13px]">
+            <p className="bg-gradient-to-r from-cyan-600 to-violet-600 bg-clip-text text-xs font-extrabold uppercase tracking-[0.16em] text-transparent dark:from-cyan-300 dark:to-violet-300 sm:text-[13px]">
               Услуги
             </p>
-            <h2 className="mt-3 text-balance text-[28px] font-extrabold leading-[1.18] tracking-[-0.02em] text-ink sm:text-4xl lg:text-[42px]">
+            <h2 className="mt-3 text-balance text-[28px] font-extrabold leading-[1.18] tracking-[-0.02em] text-foreground sm:text-4xl lg:text-[42px]">
               Что ремонтирую на дому
             </h2>
             <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-              Выезд и диагностика по Ставрополю <strong className="font-bold text-ink">бесплатны</strong>.
+              Выезд и диагностика по Ставрополю{" "}
+              <strong className="font-bold text-foreground">бесплатны</strong>.
               Стоимость ремонта называю только после осмотра — до того, как вы согласитесь
               на работу.
             </p>
@@ -43,17 +52,22 @@ export function Services() {
             const Icon = ICONS[service.icon];
             return (
               <Reveal key={service.id} delay={index * 0.07}>
-                <article className="group flex h-full flex-col rounded-3xl border border-border/80 bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand/35 hover:shadow-lift sm:p-7">
+                <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border/80 bg-card p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-lift sm:p-7">
+                  {/* Градиентная линия сверху при наведении — отсылка к неоновой окантовке референса */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-6 top-0 h-[3px] rounded-full bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-500 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                  />
                   <div className="flex items-start justify-between gap-4">
-                    <span className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-2xl bg-brand-light text-brand transition-colors duration-300 group-hover:bg-ink group-hover:text-brand">
+                    <span className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-2xl bg-brand-light text-brand transition-all duration-300 group-hover:bg-ink group-hover:text-brand">
                       <Icon className="h-6 w-6" strokeWidth={1.9} />
                     </span>
-                    <span className="rounded-full bg-emerald-50 px-3 py-1.5 text-[11px] font-extrabold text-emerald-700">
+                    <span className="rounded-full bg-emerald-500/10 px-3 py-1.5 text-[11px] font-extrabold text-emerald-700 ring-1 ring-emerald-500/25 dark:text-emerald-300">
                       Выезд 0 ₽
                     </span>
                   </div>
 
-                  <h3 className="mt-5 text-xl font-extrabold text-ink sm:text-[22px]">
+                  <h3 className="mt-5 text-xl font-extrabold text-foreground sm:text-[22px]">
                     {service.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -65,7 +79,7 @@ export function Services() {
                   </p>
                   <ul className="mt-3 space-y-2.5">
                     {service.breakdowns.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5 text-sm text-ink-soft">
+                      <li key={item} className="flex items-start gap-2.5 text-sm text-foreground/80">
                         <Check
                           className="mt-0.5 h-4 w-4 shrink-0 text-brand"
                           strokeWidth={2.6}
@@ -76,7 +90,7 @@ export function Services() {
                   </ul>
 
                   <div className="mt-6 border-t border-border/70 pt-4">
-                    <p className="text-sm font-bold text-ink">{SERVICE_COST_NOTE}</p>
+                    <p className="text-sm font-bold text-foreground">{SERVICE_COST_NOTE}</p>
                     <a
                       href="#zayavka"
                       className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-brand transition-colors hover:text-brand-hover"
@@ -92,8 +106,16 @@ export function Services() {
         </div>
 
         <Reveal delay={0.1}>
-          <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-ink/10 bg-ink px-6 py-5 text-white sm:flex-row sm:items-center sm:px-8 sm:py-6">
-            <div>
+          <div className="relative mt-6 flex flex-col items-start justify-between gap-4 overflow-hidden rounded-3xl bg-ink-deep px-6 py-6 text-white shadow-glass sm:flex-row sm:items-center sm:px-8 sm:py-7">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-20 -top-24 h-[260px] w-[260px] rounded-full bg-cyan-500/25 blur-[80px]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-28 left-1/4 h-[220px] w-[220px] rounded-full bg-violet-600/25 blur-[80px]"
+            />
+            <div className="relative">
               <p className="text-base font-extrabold sm:text-lg">
                 Не нашли свою поломку или технику?
               </p>
@@ -102,7 +124,7 @@ export function Services() {
                 назову после бесплатного осмотра.
               </p>
             </div>
-            <Button asChild className="w-full shrink-0 sm:w-auto">
+            <Button asChild className="relative w-full shrink-0 sm:w-auto">
               <a href="#zayavka">Вызвать мастера бесплатно</a>
             </Button>
           </div>

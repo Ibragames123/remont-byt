@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Menu, MessageCircle, Phone, Wrench, X } from "lucide-react";
 import { CONTACT, whatsappLink } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const NAV = [
   { href: "#uslugi", label: "Услуги" },
@@ -27,21 +28,21 @@ export function SiteHeader() {
     <header
       className={`sticky top-0 z-50 w-full border-b transition-all duration-300 ${
         scrolled || menuOpen
-          ? "border-border bg-white/95 shadow-card backdrop-blur-md"
-          : "border-transparent bg-background/85 backdrop-blur-sm"
+          ? "border-border bg-card/95 shadow-card backdrop-blur-md"
+          : "border-transparent bg-background/80 backdrop-blur-sm"
       }`}
     >
-      <div className="container flex h-16 items-center justify-between gap-3 lg:h-20">
+      <div className="container flex h-16 items-center justify-between gap-2 lg:h-20">
         <a
           href="#top"
           className="flex shrink-0 items-center gap-2.5 rounded-lg focus-visible:ring-2 focus-visible:ring-brand"
           aria-label="На главную — ремонт бытовой техники в Ставрополе"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-ink text-white shadow-sm lg:h-10 lg:w-10">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#1B2A47] to-ink-deep text-white shadow-sm ring-1 ring-white/10 lg:h-10 lg:w-10">
             <Wrench className="h-[18px] w-[18px] text-brand" strokeWidth={2.4} />
           </span>
-          <span className="flex flex-col leading-tight">
-            <span className="text-[15px] font-extrabold tracking-tight text-ink lg:text-base">
+          <span className="hidden flex-col leading-tight min-[420px]:flex">
+            <span className="text-[15px] font-extrabold tracking-tight text-foreground lg:text-base">
               Мастер на дому
             </span>
             <span className="text-[11px] font-medium text-muted-foreground">
@@ -55,17 +56,19 @@ export function SiteHeader() {
             <a
               key={item.href}
               href={item.href}
-              className="text-sm font-semibold text-ink-soft transition-colors hover:text-brand"
+              className="text-sm font-semibold text-foreground/75 transition-colors hover:text-brand"
             >
               {item.label}
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 lg:gap-3">
+        <div className="flex items-center gap-1.5 lg:gap-3">
+          <ThemeToggle />
+
           <a
             href={CONTACT.phoneHref}
-            className="flex items-center gap-2 rounded-xl px-2 py-2 text-sm font-extrabold text-ink transition-colors hover:text-brand lg:px-3"
+            className="flex items-center gap-2 rounded-xl px-1.5 py-2 text-sm font-extrabold text-foreground transition-colors hover:text-brand lg:px-3"
             aria-label={`Позвонить мастеру: ${CONTACT.phoneDisplay}`}
           >
             <Phone className="h-4 w-4 text-brand lg:hidden" strokeWidth={2.5} />
@@ -81,7 +84,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-white text-ink lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-card text-foreground lg:hidden"
             aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"}
             aria-expanded={menuOpen}
           >
@@ -93,7 +96,7 @@ export function SiteHeader() {
       {menuOpen && (
         <nav
           aria-label="Мобильная навигация"
-          className="border-t border-border bg-white px-5 pb-5 pt-2 lg:hidden"
+          className="border-t border-border bg-card px-5 pb-5 pt-2 lg:hidden"
         >
           <div className="flex flex-col">
             {NAV.map((item) => (
@@ -101,7 +104,7 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="border-b border-border/60 py-3.5 text-base font-semibold text-ink"
+                className="border-b border-border/60 py-3.5 text-base font-semibold text-foreground"
               >
                 {item.label}
               </a>

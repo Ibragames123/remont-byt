@@ -16,20 +16,41 @@ export function CtaForm() {
       id="zayavka"
       className="relative scroll-mt-20 overflow-hidden bg-ink-deep py-16 text-white sm:py-24"
     >
+      {/* Неоновое свечение как в hero */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-32 top-0 h-[420px] w-[420px] rounded-full bg-brand/15 blur-[100px]"
+        className="pointer-events-none absolute -left-32 top-0 h-[420px] w-[420px] rounded-full bg-cyan-500/20 blur-[110px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-40 right-0 h-[420px] w-[420px] rounded-full bg-sky-500/10 blur-[110px]"
+        className="pointer-events-none absolute -bottom-40 right-0 h-[420px] w-[420px] rounded-full bg-violet-600/20 blur-[110px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-1/3 h-[280px] w-[280px] rounded-full bg-brand/15 blur-[100px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.04]"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px)",
+          backgroundSize: "56px 56px",
+          maskImage: "radial-gradient(ellipse 80% 60% at 50% 40%, black 20%, transparent 75%)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse 80% 60% at 50% 40%, black 20%, transparent 75%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-400/50 to-transparent"
       />
 
       <div className="container relative">
         <div className="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
           <Reveal>
             <div className="lg:pt-4">
-              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-brand sm:text-[13px]">
+              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-orange-300 sm:text-[13px]">
                 Вызвать мастера бесплатно
               </p>
               <h2 className="mt-3 text-balance text-[28px] font-extrabold leading-[1.18] tracking-[-0.02em] sm:text-4xl lg:text-[42px]">
@@ -45,7 +66,7 @@ export function CtaForm() {
               <ul className="mt-7 space-y-3">
                 {REASSURANCE.map((item) => (
                   <li key={item} className="flex items-center gap-2.5 text-sm font-medium text-white/90">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/20 text-brand">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#F0763A] to-[#D6541E] text-white shadow-glow-brand">
                       <Check className="h-3.5 w-3.5" strokeWidth={3} />
                     </span>
                     {item}
@@ -53,15 +74,15 @@ export function CtaForm() {
                 ))}
               </ul>
 
-              <div className="mt-9 rounded-2xl border border-white/15 bg-white/[0.06] p-5">
+              <div className="mt-9 rounded-3xl border border-white/15 bg-white/[0.06] p-5 shadow-glass backdrop-blur-md">
                 <p className="text-xs font-semibold uppercase tracking-wide text-white/60">
                   Или свяжитесь напрямую
                 </p>
                 <a
                   href={CONTACT.phoneHref}
-                  className="mt-2 inline-flex items-center gap-2.5 text-xl font-extrabold text-white transition-colors hover:text-brand sm:text-2xl"
+                  className="mt-2 inline-flex items-center gap-2.5 text-xl font-extrabold text-white transition-colors hover:text-orange-300 sm:text-2xl"
                 >
-                  <Phone className="h-5 w-5 text-brand" />
+                  <Phone className="h-5 w-5 text-orange-300" />
                   {CONTACT.phoneDisplay}
                 </a>
                 <div className="mt-4 flex flex-wrap gap-2.5">
@@ -85,6 +106,8 @@ export function CtaForm() {
                   </a>
                 </div>
               </div>
+
+              <p className="mt-5 text-xs leading-relaxed text-white/60">{FREE_NOTE}</p>
             </div>
           </Reveal>
 

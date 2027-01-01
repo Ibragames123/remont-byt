@@ -35,10 +35,10 @@ export const metadata: Metadata = {
       "8 лет опыта · Гарантия 3 месяцев · Мастер приедет в день обращения. Выезд и диагностика — 0 ₽, стоимость ремонта после осмотра.",
     images: [
       {
-        url: "/images/master-hero.jpg",
+        url: "/images/appliances-hero.jpg",
         width: 720,
         height: 1280,
-        alt: "Мастер за ремонтом стиральной машины на дому",
+        alt: "Современная бытовая техника: стиральная машина, холодильник, посудомоечная машина и духовой шкаф",
       },
     ],
   },
@@ -49,7 +49,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0C1728",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F4F6FB" },
+    { media: "(prefers-color-scheme: dark)", color: "#060B16" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
@@ -64,7 +67,7 @@ const structuredData = {
       description:
         "Частный мастер по ремонту бытовой техники на дому в Ставрополе. Выезд и диагностика бесплатны, гарантия 3 месяца, мастер приедет в день обращения. Стоимость ремонта определяется после осмотра.",
       telephone: CONTACT.phoneDisplay,
-      image: `${SITE_URL}/images/master-hero.jpg`,
+      image: `${SITE_URL}/images/appliances-hero.jpg`,
       url: SITE_URL,
       address: {
         "@type": "PostalAddress",
@@ -122,8 +125,18 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ru">
+    <html lang="ru" className="dark" suppressHydrationWarning>
       <body className="font-sans">
+        {/* Тема по умолчанию — тёмная; скрипт до отрисовки применяет сохранённый выбор пользователя */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var t=localStorage.getItem('theme');if(t==='light'){document.documentElement.classList.remove('dark');}else{document.documentElement.classList.add('dark');}}catch(e){document.documentElement.classList.add('dark');}})();",
+          }}
+        />
+        <noscript>
+          <style>{".anime-hidden{opacity:1 !important}"}</style>
+        </noscript>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

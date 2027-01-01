@@ -22,7 +22,7 @@ export default function PrivacyPage() {
           На главную
         </Link>
 
-        <h1 className="mt-6 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+        <h1 className="mt-6 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
           Политика конфиденциальности
         </h1>
         <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
@@ -31,9 +31,9 @@ export default function PrivacyPage() {
           оставляете на этом сайте.
         </p>
 
-        <div className="mt-8 space-y-6 rounded-3xl border border-border bg-white p-6 text-[15px] leading-relaxed text-ink-soft shadow-card sm:p-9">
+        <div className="mt-8 space-y-6 rounded-3xl border border-border bg-card p-6 text-[15px] leading-relaxed text-foreground/80 shadow-card sm:p-9">
           <section>
-            <h2 className="text-lg font-extrabold text-ink">1. Какие данные я собираю</h2>
+            <h2 className="text-lg font-extrabold text-foreground">1. Какие данные я собираю</h2>
             <p className="mt-2">
               В форме заявки: имя, номер телефона, тип техники и — по желанию — описание
               поломки. Также фиксируется время отправки заявки. Никаких других данных
@@ -42,7 +42,7 @@ export default function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-extrabold text-ink">2. Зачем они нужны</h2>
+            <h2 className="text-lg font-extrabold text-foreground">2. Зачем они нужны</h2>
             <p className="mt-2">
               Только для того, чтобы перезвонить вам, уточнить поломку, согласовать цену и
               время выезда мастера. Я не рассылаю рекламу и не передаю ваш номер третьим
@@ -51,7 +51,7 @@ export default function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-extrabold text-ink">3. Хранение и защита</h2>
+            <h2 className="text-lg font-extrabold text-foreground">3. Хранение и защита</h2>
             <p className="mt-2">
               Данные используются для обработки заявки и хранятся только до завершения
               общения по ней, если иное не требуется законодательством РФ. Доступ к ним
@@ -60,7 +60,7 @@ export default function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-extrabold text-ink">4. Ваши права</h2>
+            <h2 className="text-lg font-extrabold text-foreground">4. Ваши права</h2>
             <p className="mt-2">
               Вы можете уточнить, исправить или попросить удалить свои данные, а также
               отозвать согласие на их обработку — для этого достаточно написать мне или
@@ -69,7 +69,7 @@ export default function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-extrabold text-ink">5. Контакты</h2>
+            <h2 className="text-lg font-extrabold text-foreground">5. Контакты</h2>
             <p className="mt-2">
               {CONTACT.city}, телефон:{" "}
               <a href={CONTACT.phoneHref} className="font-bold text-brand hover:underline">

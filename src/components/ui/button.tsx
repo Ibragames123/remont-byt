@@ -4,16 +4,16 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-bold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-60 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-bold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-60 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default:
-          "bg-brand text-white shadow-[0_10px_24px_-10px_rgba(226,103,47,0.75)] hover:bg-brand-hover hover:-translate-y-0.5 hover:shadow-[0_16px_30px_-10px_rgba(226,103,47,0.65)] active:translate-y-0",
-        ink: "bg-ink text-white hover:bg-ink-soft hover:-translate-y-0.5",
+          "bg-gradient-to-b from-[#EE743C] to-brand text-white shadow-glow-brand hover:from-brand hover:to-brand-hover hover:-translate-y-0.5 active:translate-y-0",
+        ink: "bg-ink text-white shadow-card hover:bg-ink-soft hover:-translate-y-0.5",
         outline:
-          "border border-ink/15 bg-white text-ink hover:border-ink/30 hover:bg-slate-50",
-        ghost: "text-ink hover:bg-ink/5",
+          "border border-border bg-card text-foreground shadow-sm hover:border-brand/40 hover:bg-muted",
+        ghost: "text-foreground hover:bg-muted",
         whatsapp:
           "bg-[#25D366] text-[#0B2E1B] hover:bg-[#20BD5B] hover:-translate-y-0.5",
       },
