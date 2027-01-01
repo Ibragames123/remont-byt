@@ -6,6 +6,7 @@ import { SmoothScroll } from "@/components/smooth-scroll";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { MobileCTA } from "@/components/mobile-cta";
+import { SeasonalTheme } from "@/components/seasonal-theme";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://remont-byt-stavropol.ru";
 const SITE_NAME = "Ремонт бытовой техники на дому в Ставрополе и Михайловске";
@@ -156,6 +157,7 @@ export default function RootLayout({
         </main>
         <SiteFooter />
         <MobileCTA />
+        <SeasonalTheme />
       </body>
     </html>
   );
