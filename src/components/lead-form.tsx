@@ -4,11 +4,12 @@ import { useState } from "react";
 import Link from "next/link";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Check, CheckCircle2, Loader2, Phone } from "lucide-react";
-import { CONTACT, EQUIPMENT_OPTIONS, FREE_NOTE } from "@/lib/constants";
+import { Check, CheckCircle2, Loader2, MessageCircle, Phone } from "lucide-react";
+import { CONTACT, EQUIPMENT_OPTIONS, FREE_NOTE, leadMessage, whatsappLink } from "@/lib/constants";
 import { formatRussianPhone } from "@/lib/phone";
 import { leadSchema, type LeadFormValues } from "@/lib/schema";
 import { Button } from "@/components/ui/button";
+import { MaxIcon } from "@/components/icons/max-icon";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -23,6 +24,7 @@ import {
 export function LeadForm() {
   const [serverError, setServerError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [leadText, setLeadText] = useState("");
 
   const {
     register,
@@ -43,31 +45,43 @@ export function LeadForm() {
 
   const onSubmit = async (values: LeadFormValues) => {
     setServerError(null);
+    const text = leadMessage(values);
     try {
       const response = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(values),
       });
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
 
-      if (!response.ok) {
-        if (data.fieldErrors) {
-          Object.entries(data.fieldErrors).forEach(([field, messages]) => {
-            const message = Array.isArray(messages) ? messages[0] : undefined;
-            if (message) {
-              setError(field as keyof LeadFormValues, { message });
-            }
-          });
-        }
-        setServerError(data.error ?? "Не удалось отправить заявку. Попробуйте позвонить.");
+      if (!response.ok && data.fieldErrors) {
+        Object.entries(data.fieldErrors).forEach(([field, messages]) => {
+          const message = Array.isArray(messages) ? messages[0] : undefined;
+          if (message) {
+            setError(field as keyof LeadFormValues, { message });
+          }
+        });
+        setServerError(data.error ?? "Проверьте поля формы и попробуйте ещё раз.");
         return;
       }
-
-      setSubmitted(true);
+      // Прочие ответы API не блокируют отправку через мессенджер ниже
     } catch {
-      setServerError("Проверьте подключение к интернету или позвоните мастеру напрямую.");
+      // API недоступен — заявку всё равно можно отправить через WhatsApp/MAX на следующем экране
     }
+
+    setLeadText(text);
+    setSubmitted(true);
+    // Сразу открываем WhatsApp с заполненным текстом заявки на номер мастера
+    window.open(whatsappLink(text), "_blank", "noopener,noreferrer");
+  };
+
+  const openMax = async () => {
+    try {
+      await navigator.clipboard.writeText(leadText);
+    } catch {
+      // Буфер обмена может быть недоступен — профиль MAX всё равно откроется
+    }
+    window.open(CONTACT.maxProfile, "_blank", "noopener,noreferrer");
   };
 
   if (submitted) {
@@ -81,7 +95,31 @@ export function LeadForm() {
           Спасибо! Перезвоню в течение 15 минут, чтобы уточнить адрес и удобное время
           бесплатного выезда и диагностики.
         </p>
-        <Button asChild variant="outline" className="mt-6">
+        <div className="mt-6 flex flex-col justify-center gap-2.5 sm:flex-row">
+          <a
+            href={whatsappLink(leadText)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 text-sm font-bold text-[#0B2E1B] transition-transform hover:-translate-y-0.5"
+          >
+            <MessageCircle className="h-4 w-4 shrink-0" />
+            Отправить в WhatsApp
+          </a>
+          <button
+            type="button"
+            onClick={openMax}
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-border bg-card px-5 text-sm font-bold text-foreground transition-all hover:border-brand/40 hover:text-brand"
+          >
+            <MaxIcon className="h-5 w-5 shrink-0" />
+            Отправить в MAX
+          </button>
+        </div>
+        <p className="mx-auto mt-3 max-w-sm text-xs leading-relaxed text-muted-foreground">
+          Для MAX текст заявки уже скопирован в буфер обмена — просто вставьте его в
+          открывшийся чат. Если WhatsApp не открылся автоматически, отправьте заявку
+          кнопкой выше.
+        </p>
+        <Button asChild variant="outline" className="mt-5">
           <a href={CONTACT.phoneHref}>
             <Phone className="h-4 w-4 text-brand" />
             Позвонить сейчас: {CONTACT.phoneDisplay}
@@ -247,6 +285,10 @@ export function LeadForm() {
       </p>
       <p className="mt-2 text-center text-[11px] text-muted-foreground">
         Без спама и звонков от посредников · перезвоню только я
+      </p>
+      <p className="mt-1.5 text-center text-[11px] leading-relaxed text-muted-foreground">
+        После отправки откроется WhatsApp с заполненным текстом заявки — останется
+        нажать «Отправить». Либо выберите MAX на следующем шаге.
       </p>
     </form>
   );
