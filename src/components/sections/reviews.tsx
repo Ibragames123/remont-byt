@@ -7,7 +7,7 @@ export function Reviews() {
     <section id="otzyvy" className="relative scroll-mt-20 overflow-hidden py-16 sm:py-24">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-40 top-40 h-[340px] w-[340px] rounded-full bg-amber-400/10 blur-[110px]"
+        className="pointer-events-none absolute -left-40 top-40 h-[340px] w-[340px] rounded-full bg-amber-400/10 blur-[52px] sm:blur-[110px]"
       />
       <div className="container relative">
         <Reveal>

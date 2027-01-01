@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { Flame, Flower2, Snowflake, Star, X, type LucideIcon } from "lucide-react";
 
 type Variant = "default" | "winter" | "defender" | "march8" | "victory";
@@ -54,15 +54,14 @@ function resolveVariant(): Variant {
 }
 
 interface Particle {
-  x: number;
-  y: number;
-  size: number;
-  vy: number;
-  vx: number;
-  angle: number;
-  va: number;
+  left: number; // % по ширине экрана
+  size: number; // px
   color: string;
-  swayPhase: number;
+  duration: number; // с, время одного падения
+  delay: number; // с, отрицательная задержка (старт с середины экрана)
+  drift: number; // px, горизонтальное покачивание
+  spin: number; // deg за одно падение
+  opacity: number;
 }
 
 const CONFIG: Record<
@@ -72,58 +71,59 @@ const CONFIG: Record<
     colors: string[];
     minSize: number;
     maxSize: number;
-    minSpeed: number;
-    maxSpeed: number;
+    minDuration: number;
+    maxDuration: number;
     shape: "circle" | "rect" | "petal";
   }
 > = {
   winter: {
-    count: 110,
+    count: 80,
     colors: ["rgba(255,255,255,0.95)", "rgba(186,230,253,0.85)", "rgba(125,211,252,0.7)"],
-    minSize: 1,
-    maxSize: 3.2,
-    minSpeed: 0.35,
-    maxSpeed: 1.15,
+    minSize: 2,
+    maxSize: 5,
+    minDuration: 9,
+    maxDuration: 16,
     shape: "circle",
   },
   defender: {
-    count: 55,
+    count: 42,
     colors: ["#D9A62B", "#8A9160", "#EDE6D6", "#A63A2A"],
-    minSize: 3,
-    maxSize: 7,
-    minSpeed: 0.35,
-    maxSpeed: 0.9,
+    minSize: 4,
+    maxSize: 8,
+    minDuration: 6,
+    maxDuration: 10,
     shape: "rect",
   },
   march8: {
-    count: 45,
+    count: 36,
     colors: ["#F9A8D4", "#F472B6", "#FBCFE8", "#F6C6DA"],
-    minSize: 3,
-    maxSize: 6.5,
-    minSpeed: 0.3,
-    maxSpeed: 0.85,
+    minSize: 4,
+    maxSize: 8,
+    minDuration: 10,
+    maxDuration: 16,
     shape: "petal",
   },
   victory: {
-    count: 70,
+    count: 52,
     colors: ["#E3B341", "#C8402A", "#F3EFE6", "#4C7A57"],
-    minSize: 3,
-    maxSize: 7,
-    minSpeed: 0.4,
-    maxSpeed: 1,
+    minSize: 4,
+    maxSize: 8,
+    minDuration: 6,
+    maxDuration: 10,
     shape: "rect",
   },
 };
 
 export function SeasonalTheme() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
   const [variant, setVariant] = useState<Variant>("default");
   const [dismissed, setDismissed] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
     const resolved = resolveVariant();
     setVariant(resolved);
     document.documentElement.dataset.season = resolved;
+    setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
     if (resolved !== "default") {
       try {
@@ -140,95 +140,34 @@ export function SeasonalTheme() {
     };
   }, []);
 
-  // Анимированные частицы: снег / конфетти / лепестки на canvas поверх страницы
-  useEffect(() => {
-    if (variant === "default") return;
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
+  // Частицы на CSS-анимациях (transform): композитор браузера крутит их сам,
+  // поэтому снег не замирает при скролле на мобильных (canvas/rAF там встаёт на паузу)
+  // и почти не грузит главный поток.
+  const particles = useMemo<Particle[]>(() => {
+    if (variant === "default") return [];
     const cfg = CONFIG[variant];
-    let raf = 0;
-    let width = 0;
-    let height = 0;
-
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-    resize();
-    window.addEventListener("resize", resize);
-
+    const narrow = window.innerWidth < 640;
+    const count = narrow ? Math.ceil(cfg.count * 0.45) : cfg.count;
     const rand = (min: number, max: number) => min + Math.random() * (max - min);
-    const spawn = (initial: boolean): Particle => ({
-      x: rand(0, width),
-      y: initial ? rand(-height, height) : rand(-20, -5),
-      size: rand(cfg.minSize, cfg.maxSize),
-      vy: rand(cfg.minSpeed, cfg.maxSpeed),
-      vx: rand(-0.15, 0.15),
-      angle: rand(0, Math.PI * 2),
-      va: rand(-0.02, 0.02),
-      color: cfg.colors[Math.floor(Math.random() * cfg.colors.length)],
-      swayPhase: rand(0, Math.PI * 2),
+
+    return Array.from({ length: count }, () => {
+      const duration = rand(cfg.minDuration, cfg.maxDuration);
+      return {
+        left: rand(-2, 102),
+        size: rand(cfg.minSize, cfg.maxSize),
+        color: cfg.colors[Math.floor(Math.random() * cfg.colors.length)],
+        duration,
+        delay: -rand(0, duration),
+        drift: rand(-28, 28),
+        spin: cfg.shape === "circle" ? 0 : rand(180, 540),
+        opacity: rand(0.55, 1),
+      };
     });
-    const particleCount = width < 640 ? Math.ceil(cfg.count * 0.55) : cfg.count;
-    const particles: Particle[] = Array.from({ length: particleCount }, () => spawn(true));
-
-    let t = 0;
-    const tick = () => {
-      t += 0.016;
-      ctx.clearRect(0, 0, width, height);
-
-      for (const p of particles) {
-        p.y += p.vy;
-        p.x += p.vx + Math.sin(t * 1.4 + p.swayPhase) * 0.35;
-        p.angle += p.va;
-
-        if (p.y > height + 12) Object.assign(p, spawn(false));
-        if (p.x > width + 12) p.x = -12;
-        if (p.x < -12) p.x = width + 12;
-
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.angle);
-        ctx.fillStyle = p.color;
-
-        if (cfg.shape === "circle") {
-          ctx.beginPath();
-          ctx.arc(0, 0, p.size, 0, Math.PI * 2);
-          ctx.fill();
-        } else if (cfg.shape === "rect") {
-          ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
-        } else {
-          ctx.beginPath();
-          ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        ctx.restore();
-      }
-
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("resize", resize);
-    };
   }, [variant]);
 
   if (variant === "default") return null;
 
+  const cfg = CONFIG[variant];
   const greeting = GREETINGS[variant];
   const Icon = greeting.Icon;
 
@@ -243,11 +182,35 @@ export function SeasonalTheme() {
 
   return (
     <>
-      <canvas
-        ref={canvasRef}
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-[35]"
-      />
+      {!reducedMotion && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-[35] overflow-hidden"
+        >
+          {particles.map((particle, index) => {
+            const shapeStyle: CSSProperties = {
+              width: particle.size,
+              height:
+                cfg.shape === "circle"
+                  ? particle.size
+                  : particle.size * (cfg.shape === "rect" ? 0.66 : 0.6),
+              borderRadius:
+                cfg.shape === "circle" ? "50%" : cfg.shape === "rect" ? "2px" : "60% 40% 60% 40%",
+            };
+            const style = {
+              left: `${particle.left}%`,
+              backgroundColor: particle.color,
+              opacity: particle.opacity,
+              animationDuration: `${particle.duration}s`,
+              animationDelay: `${particle.delay}s`,
+              "--drift": `${particle.drift}px`,
+              "--spin": `${particle.spin}deg`,
+              ...shapeStyle,
+            } as unknown as CSSProperties;
+            return <span key={index} className="seasonal-particle" style={style} />;
+          })}
+        </div>
+      )}
       {!dismissed && (
         <div
           role="status"

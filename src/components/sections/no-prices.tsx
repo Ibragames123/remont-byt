@@ -12,7 +12,7 @@ export function NoPrices() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 h-[300px] w-[720px] -translate-x-1/2 rounded-full bg-brand/10 blur-[110px]"
+        className="pointer-events-none absolute left-1/2 top-0 h-[300px] w-[720px] -translate-x-1/2 rounded-full bg-brand/10 blur-[52px] sm:blur-[110px]"
       />
       <div className="container relative">
         <div className="rounded-3xl border border-border/80 bg-card p-6 shadow-card sm:p-10 lg:p-12">

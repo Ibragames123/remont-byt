@@ -13,7 +13,7 @@ export function SiteFooter() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 right-1/4 h-[240px] w-[420px] rounded-full bg-violet-600/15 blur-[100px]"
+        className="pointer-events-none absolute -top-32 right-1/4 h-[240px] w-[420px] rounded-full bg-violet-600/15 blur-[48px] sm:blur-[100px]"
       />
       <div className="container relative">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">

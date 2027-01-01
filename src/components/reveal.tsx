@@ -24,6 +24,9 @@ export function Reveal({ children, className, delay = 0, y = 22 }: RevealProps) 
     const el = ref.current;
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // На маленьких экранах анимации появления при скролле дают рывки и «пустые» блоки:
+    // мобильные браузеры ставят rAF на паузу во время прокрутки. Показываем сразу.
+    if (window.matchMedia("(max-width: 767px)").matches) return;
 
     setArmed(true);
 

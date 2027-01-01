@@ -7,6 +7,9 @@ export function SmoothScroll() {
   useEffect(() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) return;
+    // На сенсорных устройствах — нативный скролл: Lenis только добавляет
+    // нагрузку rAF-цикла и рывки при прокрутке. Якоря обрабатывает CSS scroll-behavior.
+    if (window.matchMedia("(pointer: coarse)").matches) return;
 
     const lenis = new Lenis({
       duration: 1.05,

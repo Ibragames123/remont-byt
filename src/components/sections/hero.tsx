@@ -111,17 +111,17 @@ export function Hero() {
       <div
         aria-hidden="true"
         data-orb
-        className="pointer-events-none absolute -top-40 right-[6%] h-[440px] w-[440px] rounded-full bg-cyan-500/20 blur-[110px]"
+        className="pointer-events-none absolute -top-40 right-[6%] h-[440px] w-[440px] rounded-full bg-cyan-500/20 blur-[52px] sm:blur-[110px]"
       />
       <div
         aria-hidden="true"
         data-orb
-        className="pointer-events-none absolute -left-44 top-1/3 h-[400px] w-[400px] rounded-full bg-violet-600/20 blur-[110px]"
+        className="pointer-events-none absolute -left-44 top-1/3 h-[400px] w-[400px] rounded-full bg-violet-600/20 blur-[52px] sm:blur-[110px]"
       />
       <div
         aria-hidden="true"
         data-orb
-        className="pointer-events-none absolute -bottom-48 right-1/4 h-[360px] w-[360px] rounded-full bg-brand/20 blur-[120px]"
+        className="pointer-events-none absolute -bottom-48 right-1/4 h-[360px] w-[360px] rounded-full bg-brand/20 blur-[56px] sm:blur-[120px]"
       />
       {/* Тонкая светящаяся сетка */}
       <div
