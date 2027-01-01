@@ -21,7 +21,7 @@ const ICONS: Record<string, LucideIcon> = {
 
 export function Trust() {
   return (
-    <section aria-label="Почему выбирают меня" className="relative py-12 sm:py-16">
+    <section aria-label="Почему выбирают меня" className="relative overflow-hidden py-12 sm:py-16">
       {/* Мягкое неоновое свечение за карточками (в светлой теме — едва заметное) */}
       <div
         aria-hidden="true"

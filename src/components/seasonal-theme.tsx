@@ -180,7 +180,8 @@ export function SeasonalTheme() {
       color: cfg.colors[Math.floor(Math.random() * cfg.colors.length)],
       swayPhase: rand(0, Math.PI * 2),
     });
-    const particles: Particle[] = Array.from({ length: cfg.count }, () => spawn(true));
+    const particleCount = width < 640 ? Math.ceil(cfg.count * 0.55) : cfg.count;
+    const particles: Particle[] = Array.from({ length: particleCount }, () => spawn(true));
 
     let t = 0;
     const tick = () => {
