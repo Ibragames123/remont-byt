@@ -32,3 +32,6 @@ next-env.d.ts
 
 # locally stored leads (fallback when Telegram/email is not configured)
 /data/
+
+# Next.js 16 в dev-режиме генерирует AGENTS.md в корне
+AGENTS.md
