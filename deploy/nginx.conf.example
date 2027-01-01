@@ -1,0 +1,23 @@
+# Пример конфига Nginx для сайта remont-byt.
+# Замените your-domain.ru на реальный домен, затем:
+#   sudo certbot --nginx -d your-domain.ru -d www.your-domain.ru
+# certbot сам добавит HTTPS (блок 443) и редирект с HTTP.
+server {
+    listen 80;
+    server_name your-domain.ru www.your-domain.ru;
+
+    # Приложение принимает заявки не больше 16 КБ (проверяется ещё и в коде API)
+    client_max_body_size 64k;
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        # Нужно для dev-рекламы/вебсокетов Next.js и корректных ссылок
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+    }
+}
