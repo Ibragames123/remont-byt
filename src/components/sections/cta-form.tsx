@@ -1,4 +1,4 @@
-import { Check, MessageCircle, Phone, Send } from "lucide-react";
+import { Check, MessageCircle, Phone } from "lucide-react";
 import { CONTACT, FREE_NOTE, whatsappLink } from "@/lib/constants";
 import { Reveal } from "@/components/reveal";
 import { LeadForm } from "@/components/lead-form";
@@ -96,15 +96,6 @@ export function CtaForm() {
                   >
                     <MessageCircle className="h-4 w-4" />
                     WhatsApp
-                  </a>
-                  <a
-                    href={CONTACT.telegram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex h-10 items-center gap-2 rounded-xl bg-white/10 px-4 text-sm font-bold text-white ring-1 ring-white/20 transition-colors hover:bg-white/20"
-                  >
-                    <Send className="h-4 w-4 text-sky-400" />
-                    Telegram
                   </a>
                   <a
                     href={CONTACT.maxProfile}

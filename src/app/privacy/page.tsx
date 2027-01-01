@@ -75,7 +75,7 @@ export default function PrivacyPage() {
               <a href={CONTACT.phoneHref} className="font-bold text-brand hover:underline">
                 {CONTACT.phoneDisplay}
               </a>
-              , Telegram: {CONTACT.telegramHandle}. Обработку персональных данных
+              . Обработку персональных данных
               осуществляет самозанятый (НПД) в соответствии с требованиями
               Федерального закона № 152-ФЗ «О персональных данных».
             </p>
