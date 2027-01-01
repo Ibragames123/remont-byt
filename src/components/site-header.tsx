@@ -42,11 +42,11 @@ export function SiteHeader() {
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#1B2A47] to-ink-deep text-white shadow-sm ring-1 ring-white/10 lg:h-10 lg:w-10">
             <Wrench className="h-[18px] w-[18px] text-brand" strokeWidth={2.4} />
           </span>
-          <span className="hidden flex-col leading-tight min-[420px]:flex">
-            <span className="text-[15px] font-extrabold tracking-tight text-foreground lg:text-base">
+          <span className="hidden min-w-0 flex-col leading-tight min-[360px]:flex">
+            <span className="whitespace-nowrap text-[15px] font-extrabold tracking-tight text-foreground lg:text-base">
               Мастер на дому
             </span>
-            <span className="text-[11px] font-medium text-muted-foreground">
+            <span className="hidden whitespace-nowrap text-[11px] font-medium text-muted-foreground min-[560px]:block">
               Ставрополь и Михайловск · 8 лет опыта
             </span>
           </span>
@@ -64,7 +64,7 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-1.5 lg:gap-3">
+        <div className="flex shrink-0 items-center gap-1.5 lg:gap-3">
           <ThemeToggle />
 
           <a
@@ -73,7 +73,7 @@ export function SiteHeader() {
             aria-label={`Позвонить мастеру: ${CONTACT.phoneDisplay}`}
           >
             <Phone className="h-4 w-4 text-brand lg:hidden" strokeWidth={2.5} />
-            <span className="hidden whitespace-nowrap text-[13px] min-[400px]:inline sm:text-sm">
+            <span className="hidden whitespace-nowrap text-[13px] min-[600px]:inline sm:text-sm">
               {CONTACT.phoneDisplay}
             </span>
           </a>
