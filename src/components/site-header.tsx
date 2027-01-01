@@ -73,7 +73,7 @@ export function SiteHeader() {
             aria-label={`Позвонить мастеру: ${CONTACT.phoneDisplay}`}
           >
             <Phone className="h-4 w-4 text-brand lg:hidden" strokeWidth={2.5} />
-            <span className="whitespace-nowrap text-[13px] sm:text-sm">
+            <span className="hidden whitespace-nowrap text-[13px] min-[400px]:inline sm:text-sm">
               {CONTACT.phoneDisplay}
             </span>
           </a>

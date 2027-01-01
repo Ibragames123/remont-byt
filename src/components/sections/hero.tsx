@@ -105,7 +105,7 @@ export function Hero() {
     <section
       ref={rootRef}
       id="top"
-      className="relative overflow-hidden bg-ink-deep pb-16 pt-10 text-white sm:pb-20 sm:pt-14 lg:pb-28 lg:pt-20"
+      className="relative overflow-hidden bg-ink-deep pb-20 pt-10 text-white sm:pb-20 sm:pt-14 lg:pb-28 lg:pt-20"
     >
       {/* Неоновые пятна фона (циан / фиолет / тёплый оранжевый) */}
       <div
