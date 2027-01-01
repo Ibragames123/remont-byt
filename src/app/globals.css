@@ -86,11 +86,15 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    /* clip (а не hidden) не создаёт scroll-контейнер и не ломает sticky-шапку,
+       но режет горизонтальное переполнение на мобильных. */
+    overflow-x: clip;
   }
 
   body {
     @apply bg-background text-foreground antialiased;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: clip;
     -webkit-tap-highlight-color: transparent;
     transition: background-color 0.35s ease, color 0.35s ease;
   }
@@ -174,5 +178,38 @@ html.lenis body {
   }
   .anime-hidden {
     opacity: 1 !important;
+  }
+  .seasonal-particle {
+    display: none !important;
+  }
+}
+
+/* Сезонные частицы на CSS: падают сверху вниз с покачиванием и вращением.
+   Значения --drift/--spin задаёт SeasonalTheme инлайн на каждую частицу. */
+.seasonal-particle {
+  position: absolute;
+  top: 0;
+  will-change: transform;
+  animation-name: seasonal-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes seasonal-fall {
+  0% {
+    transform: translate3d(0, -6vh, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(var(--drift, 12px), 28vh, 0) rotate(calc(var(--spin, 0deg) * 0.25));
+  }
+  50% {
+    transform: translate3d(calc(var(--drift, 12px) * -1), 55vh, 0)
+      rotate(calc(var(--spin, 0deg) * 0.5));
+  }
+  75% {
+    transform: translate3d(var(--drift, 12px), 82vh, 0) rotate(calc(var(--spin, 0deg) * 0.75));
+  }
+  100% {
+    transform: translate3d(0, 112vh, 0) rotate(var(--spin, 0deg));
   }
 }

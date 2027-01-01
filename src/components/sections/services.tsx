@@ -23,11 +23,11 @@ export function Services() {
     <section id="uslugi" className="relative scroll-mt-20 overflow-hidden py-16 sm:py-24">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-40 top-24 h-[380px] w-[380px] rounded-full bg-violet-500/10 blur-[110px]"
+        className="pointer-events-none absolute -right-40 top-24 h-[380px] w-[380px] rounded-full bg-violet-500/10 blur-[52px] sm:blur-[110px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-40 bottom-24 h-[340px] w-[340px] rounded-full bg-cyan-400/10 blur-[110px]"
+        className="pointer-events-none absolute -left-40 bottom-24 h-[340px] w-[340px] rounded-full bg-cyan-400/10 blur-[52px] sm:blur-[110px]"
       />
       <div className="container relative">
         <Reveal>
@@ -109,11 +109,11 @@ export function Services() {
           <div className="relative mt-6 flex flex-col items-start justify-between gap-4 overflow-hidden rounded-3xl bg-ink-deep px-6 py-6 text-white shadow-glass sm:flex-row sm:items-center sm:px-8 sm:py-7">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-20 -top-24 h-[260px] w-[260px] rounded-full bg-cyan-500/25 blur-[80px]"
+              className="pointer-events-none absolute -right-20 -top-24 h-[260px] w-[260px] rounded-full bg-cyan-500/25 blur-[40px] sm:blur-[80px]"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-28 left-1/4 h-[220px] w-[220px] rounded-full bg-violet-600/25 blur-[80px]"
+              className="pointer-events-none absolute -bottom-28 left-1/4 h-[220px] w-[220px] rounded-full bg-violet-600/25 blur-[40px] sm:blur-[80px]"
             />
             <div className="relative">
               <p className="text-base font-extrabold sm:text-lg">

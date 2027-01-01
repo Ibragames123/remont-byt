@@ -29,8 +29,8 @@ export function SiteHeader() {
     <header
       className={`sticky top-0 z-50 w-full border-b transition-all duration-300 ${
         scrolled || menuOpen
-          ? "border-border bg-card/95 shadow-card backdrop-blur-md"
-          : "border-transparent bg-background/80 backdrop-blur-sm"
+          ? "border-border bg-card/95 shadow-card backdrop-blur-none sm:backdrop-blur-md"
+          : "border-transparent bg-background/95 backdrop-blur-none sm:bg-background/80 sm:backdrop-blur-sm"
       }`}
     >
       <div className="container flex h-16 items-center justify-between gap-2 lg:h-20">

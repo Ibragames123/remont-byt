@@ -21,15 +21,15 @@ export function CtaForm() {
       {/* Неоновое свечение как в hero */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-32 top-0 h-[420px] w-[420px] rounded-full bg-cyan-500/20 blur-[110px]"
+        className="pointer-events-none absolute -left-32 top-0 h-[420px] w-[420px] rounded-full bg-cyan-500/20 blur-[52px] sm:blur-[110px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-40 right-0 h-[420px] w-[420px] rounded-full bg-violet-600/20 blur-[110px]"
+        className="pointer-events-none absolute -bottom-40 right-0 h-[420px] w-[420px] rounded-full bg-violet-600/20 blur-[52px] sm:blur-[110px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-1/3 h-[280px] w-[280px] rounded-full bg-brand/15 blur-[100px]"
+        className="pointer-events-none absolute bottom-0 left-1/3 h-[280px] w-[280px] rounded-full bg-brand/15 blur-[48px] sm:blur-[100px]"
       />
       <div
         aria-hidden="true"

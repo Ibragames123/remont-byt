@@ -25,7 +25,7 @@ export function Trust() {
       {/* Мягкое неоновое свечение за карточками (в светлой теме — едва заметное) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 h-[280px] w-[640px] -translate-x-1/2 rounded-full bg-cyan-400/10 blur-[110px] dark:bg-cyan-400/[0.07]"
+        className="pointer-events-none absolute left-1/2 top-0 h-[280px] w-[640px] -translate-x-1/2 rounded-full bg-cyan-400/10 blur-[52px] sm:blur-[110px] dark:bg-cyan-400/[0.07]"
       />
       <div className="container relative">
         <h2 className="sr-only">Почему выбирают меня</h2>
