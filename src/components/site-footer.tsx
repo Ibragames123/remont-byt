@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { MapPin, MessageCircle, Phone, Send, Wrench } from "lucide-react";
+import { MapPin, MessageCircle, Phone, Wrench } from "lucide-react";
 import { CONTACT, FREE_NOTE, whatsappLink } from "@/lib/constants";
 import { MaxIcon } from "@/components/icons/max-icon";
 
@@ -48,15 +48,6 @@ export function SiteFooter() {
               >
                 <MessageCircle className="h-3.5 w-3.5 text-emerald-400" />
                 WhatsApp
-              </a>
-              <a
-                href={CONTACT.telegram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-white/10 px-3 text-xs font-bold text-white transition-colors hover:bg-white/20"
-              >
-                <Send className="h-3.5 w-3.5 text-sky-400" />
-                Telegram
               </a>
               <a
                 href={CONTACT.maxProfile}

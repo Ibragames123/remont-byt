@@ -1,6 +1,6 @@
 "use client";
 
-import { MessageCircle, Phone, Send } from "lucide-react";
+import { MessageCircle, Phone } from "lucide-react";
 import { CONTACT, FAQ, FREE_NOTE, whatsappLink } from "@/lib/constants";
 import { MaxIcon } from "@/components/icons/max-icon";
 import { Reveal } from "@/components/reveal";
@@ -49,15 +49,6 @@ export function Faq() {
                   >
                     <MessageCircle className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                     WhatsApp
-                  </a>
-                  <a
-                    href={CONTACT.telegram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-border bg-card px-2 text-[13px] font-bold text-foreground shadow-card sm:px-3 sm:text-sm transition-colors hover:border-brand/40 hover:text-brand"
-                  >
-                    <Send className="h-4 w-4 shrink-0 text-sky-600 dark:text-sky-400" />
-                    Telegram
                   </a>
                   <a
                     href={CONTACT.maxProfile}

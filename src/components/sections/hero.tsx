@@ -10,7 +10,6 @@ import {
   MessageCircle,
   Phone,
   Refrigerator,
-  Send,
   ShieldCheck,
   UtensilsCrossed,
   WashingMachine,
@@ -185,7 +184,7 @@ export function Hero() {
                   Вызвать мастера бесплатно
                 </a>
               </Button>
-              <div className="grid grid-cols-3 gap-2.5 sm:flex sm:items-center sm:gap-3">
+              <div className="grid grid-cols-2 gap-2.5 sm:flex sm:items-center sm:gap-3">
                 <Button
                   asChild
                   size="lg"
@@ -202,22 +201,6 @@ export function Hero() {
                   >
                     <MessageCircle className="h-[18px] w-[18px] shrink-0 text-[#4ADE80]" />
                     WhatsApp
-                  </a>
-                </Button>
-                <Button
-                  asChild
-                  size="lg"
-                  variant="outline"
-                  className="h-12 border-white/25 bg-white/[0.07] px-2 text-[13px] text-white backdrop-blur-sm hover:border-cyan-300/40 hover:bg-white/15 sm:h-14 sm:px-5 sm:text-sm"
-                >
-                  <a
-                    href={CONTACT.telegram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Написать в Telegram"
-                  >
-                    <Send className="h-[17px] w-[17px] shrink-0 text-sky-400" />
-                    Telegram
                   </a>
                 </Button>
                 <Button
