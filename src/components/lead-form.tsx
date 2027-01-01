@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Check, CheckCircle2, Loader2, Phone } from "lucide-react";
+import { Check, CheckCircle2, ChevronDown, Loader2, Phone } from "lucide-react";
 import { CONTACT, EQUIPMENT_OPTIONS, FREE_NOTE } from "@/lib/constants";
 import { formatRussianPhone } from "@/lib/phone";
 import { leadSchema, type LeadFormValues } from "@/lib/schema";
@@ -12,16 +12,18 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 
 export function LeadForm() {
   const [serverError, setServerError] = useState<string | null>(null);
+  const serverErrorRef = useRef<HTMLParagraphElement>(null);
+
+  // На телефоне ошибка отправки может оказаться под клавиатурой / за пределами экрана —
+  // мягко прокручиваем её в видимую область.
+  useEffect(() => {
+    if (serverError) {
+      serverErrorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }, [serverError]);
   const [submitted, setSubmitted] = useState(false);
   const [leadNumber, setLeadNumber] = useState<number | null>(null);
 
@@ -159,29 +161,25 @@ export function LeadForm() {
 
       <div className="mt-4">
         <Label htmlFor="lead-equipment">Тип техники</Label>
-        <Controller
-          control={control}
-          name="equipment"
-          render={({ field }) => (
-            <Select value={field.value} onValueChange={field.onChange}>
-              <SelectTrigger
-                id="lead-equipment"
-                className="mt-2"
-                aria-invalid={Boolean(errors.equipment)}
-                aria-describedby={errors.equipment ? "lead-equipment-error" : undefined}
-              >
-                <SelectValue placeholder="Выберите технику" />
-              </SelectTrigger>
-              <SelectContent>
-                {EQUIPMENT_OPTIONS.map((option) => (
-                  <SelectItem key={option} value={option}>
-                    {option}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          )}
-        />
+        <div className="relative mt-2">
+          <select
+            id="lead-equipment"
+            className="h-12 w-full appearance-none rounded-xl border border-input bg-background px-4 py-2 pr-11 text-base text-foreground shadow-sm transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25 aria-[invalid=true]:border-red-500 aria-[invalid=true]:ring-red-500/20"
+            aria-invalid={Boolean(errors.equipment)}
+            aria-describedby={errors.equipment ? "lead-equipment-error" : undefined}
+            {...register("equipment")}
+          >
+            <option value="" disabled>
+              Выберите технику
+            </option>
+            {EQUIPMENT_OPTIONS.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+          <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+        </div>
         {errors.equipment && (
           <p id="lead-equipment-error" role="alert" className="mt-1.5 text-xs font-semibold text-red-600 dark:text-red-400">
             {errors.equipment.message}
@@ -217,7 +215,7 @@ export function LeadForm() {
         />
         <span>
           Согласен(на) на обработку персональных данных в соответствии с{" "}
-          <Link href="/privacy" className="font-semibold text-foreground underline underline-offset-2 hover:text-brand">
+          <Link href="/privacy" target="_blank" rel="noopener noreferrer" className="font-semibold text-foreground underline underline-offset-2 hover:text-brand">
             политикой конфиденциальности
           </Link>
         </span>
@@ -230,6 +228,7 @@ export function LeadForm() {
 
       {serverError && (
         <p
+          ref={serverErrorRef}
           role="alert"
           className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm font-medium text-red-700 dark:text-red-300"
         >

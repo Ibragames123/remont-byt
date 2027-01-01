@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { leadSchema } from "@/lib/schema";
+import { digitsOnly } from "@/lib/phone";
 
 export const runtime = "nodejs";
 
@@ -35,47 +36,64 @@ async function nextLeadNumber(): Promise<number> {
 }
 
 /**
- * Простой лимит частоты заявок в памяти процесса: 5 в минуту с одного IP.
- * Для одного сервера этого достаточно; при нескольких копиях сайта нужен общий стор (Redis и т.п.).
+ * Лимиты частоты заявок в памяти процесса (одного сервера достаточно):
+ * не больше 20 в минуту с одного IP и не больше 5 в минуту с одного телефона.
+ * Раньше был только жёсткий лимит 5/мин по IP — на мобильных операторах с общим
+ * NAT-адресом это могло блокировать настоящие заявки с телефона.
  */
 const leadHits = new Map<string, number[]>();
 
-function isRateLimited(request: Request): boolean {
-  const forwarded = request.headers.get("x-forwarded-for");
-  const ip = forwarded?.split(",")[0]?.trim() || "unknown";
+function hitLimit(key: string, maxPerWindow: number): boolean {
   const now = Date.now();
   const windowMs = 60_000;
-  const maxPerWindow = 5;
 
-  const recent = (leadHits.get(ip) ?? []).filter((t) => now - t < windowMs);
+  const recent = (leadHits.get(key) ?? []).filter((t) => now - t < windowMs);
   recent.push(now);
-  leadHits.set(ip, recent);
+  leadHits.set(key, recent);
 
-  if (leadHits.size > 2000) leadHits.clear();
+  if (leadHits.size > 5000) leadHits.clear();
 
   return recent.length > maxPerWindow;
 }
 
-async function sendTelegram(text: string) {
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = process.env.TELEGRAM_CHAT_ID;
-  if (!token || !chatId) return false;
+function isRateLimited(request: Request, phoneDigits: string): boolean {
+  const forwarded = request.headers.get("x-forwarded-for");
+  const ip = forwarded?.split(",")[0]?.trim() || "unknown";
+  return hitLimit(`ip:${ip}`, 20) || hitLimit(`phone:${phoneDigits}`, 5);
+}
 
+async function postToTelegram(token: string, payload: Record<string, string>) {
   const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      chat_id: chatId,
-      text,
-      parse_mode: "HTML",
-    }),
+    body: JSON.stringify(payload),
     cache: "no-store",
+    signal: AbortSignal.timeout(8000),
   });
 
   if (!res.ok) {
     throw new Error(`Telegram responded with ${res.status}`);
   }
-  return true;
+}
+
+async function sendTelegram(htmlText: string, plainText: string) {
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const chatId = process.env.TELEGRAM_CHAT_ID;
+  if (!token || !chatId) return false;
+
+  try {
+    await postToTelegram(token, { chat_id: chatId, text: htmlText, parse_mode: "HTML" });
+    return true;
+  } catch (firstError) {
+    // HTML-сообщение отклонено (парсинг/временный сбой) — повторяем обычным текстом
+    console.warn(
+      "Telegram HTML delivery failed, retrying with plain text:",
+      firstError instanceof Error ? firstError.message : String(firstError)
+    );
+    await new Promise((resolve) => setTimeout(resolve, 700));
+    await postToTelegram(token, { chat_id: chatId, text: plainText });
+    return true;
+  }
 }
 
 async function sendEmail(text: string, subject: string) {
@@ -97,6 +115,7 @@ async function sendEmail(text: string, subject: string) {
       text,
     }),
     cache: "no-store",
+    signal: AbortSignal.timeout(8000),
   });
 
   if (!res.ok) {
@@ -124,13 +143,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  if (isRateLimited(request)) {
-    return NextResponse.json(
-      { error: "Слишком много заявок за одну минуту. Попробуйте позвонить мастеру напрямую." },
-      { status: 429 }
-    );
-  }
-
   const parsed = leadSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
@@ -143,6 +155,13 @@ export async function POST(request: Request) {
   }
 
   const { name, phone, equipment, problem } = parsed.data;
+
+  if (isRateLimited(request, digitsOnly(phone))) {
+    return NextResponse.json(
+      { error: "Слишком много заявок за одну минуту. Попробуйте позвонить мастеру напрямую." },
+      { status: 429 }
+    );
+  }
   const createdAt = new Date().toISOString();
 
   let number: number;
@@ -177,7 +196,7 @@ export async function POST(request: Request) {
     // Основной канал — Telegram-бот (настраивается TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID).
     // Email через Resend — необязательный запасной канал, если настроен.
     const attempts = await Promise.allSettled([
-      sendTelegram(htmlText),
+      sendTelegram(htmlText, plainText),
       sendEmail(plainText, `Заявка №${number} на ремонт: ${equipment} — ${name}`),
     ]);
 
@@ -192,6 +211,9 @@ export async function POST(request: Request) {
     );
 
     if (!autoSent) {
+      console.warn(
+        `Lead #${number} saved to fallback file (Telegram/email unavailable), ua=${request.headers.get("user-agent")?.slice(0, 80) ?? "-"}`
+      );
       // Telegram не настроен или недоступен: сохраняем заявку на сервере, чтобы она не потерялась.
       const dir = path.join(process.cwd(), "data");
       await mkdir(dir, { recursive: true });
