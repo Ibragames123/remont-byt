@@ -46,6 +46,7 @@ export function LeadForm() {
   const onSubmit = async (values: LeadFormValues) => {
     setServerError(null);
     const text = leadMessage(values);
+    let autoSent = false;
     try {
       const response = await fetch("/api/lead", {
         method: "POST",
@@ -64,6 +65,7 @@ export function LeadForm() {
         setServerError(data.error ?? "Проверьте поля формы и попробуйте ещё раз.");
         return;
       }
+      autoSent = Boolean(data?.autoSent);
       // Прочие ответы API не блокируют отправку через мессенджер ниже
     } catch {
       // API недоступен — заявку всё равно можно отправить через WhatsApp/MAX на следующем экране
@@ -71,8 +73,11 @@ export function LeadForm() {
 
     setLeadText(text);
     setSubmitted(true);
-    // Сразу открываем WhatsApp с заполненным текстом заявки на номер мастера
-    window.open(whatsappLink(text), "_blank", "noopener,noreferrer");
+    // Если сервер сам доставил заявку (MAX-бот / Green-API / Telegram), WhatsApp не открываем.
+    // Иначе сразу открываем WhatsApp с заполненным текстом заявки на номер мастера.
+    if (!autoSent) {
+      window.open(whatsappLink(text), "_blank", "noopener,noreferrer");
+    }
   };
 
   const openMax = async () => {
