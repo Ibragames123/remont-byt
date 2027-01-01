@@ -31,26 +31,6 @@ export function whatsappLink(text?: string) {
   return text ? `${base}?text=${encodeURIComponent(text)}` : base;
 }
 
-export function maxLink() {
-  return CONTACT.maxProfile;
-}
-
-/** Текст заявки с сайта — для отправки мастеру в WhatsApp/MAX с заполненным сообщением. */
-export function leadMessage(values: {
-  name: string;
-  phone: string;
-  equipment: string;
-  problem?: string;
-}) {
-  const lines = [
-    "Здравствуйте! Заявка с сайта по ремонту техники.",
-    `Имя: ${values.name}`,
-    `Телефон: ${values.phone}`,
-    `Техника: ${values.equipment}`,
-  ];
-  if (values.problem?.trim()) lines.push(`Проблема: ${values.problem.trim()}`);
-  return lines.join("\n");
-}
 
 export const TRUST_ITEMS = [
   {
