@@ -34,6 +34,28 @@ async function nextLeadNumber(): Promise<number> {
   return next;
 }
 
+/**
+ * Простой лимит частоты заявок в памяти процесса: 5 в минуту с одного IP.
+ * Для одного сервера этого достаточно; при нескольких копиях сайта нужен общий стор (Redis и т.п.).
+ */
+const leadHits = new Map<string, number[]>();
+
+function isRateLimited(request: Request): boolean {
+  const forwarded = request.headers.get("x-forwarded-for");
+  const ip = forwarded?.split(",")[0]?.trim() || "unknown";
+  const now = Date.now();
+  const windowMs = 60_000;
+  const maxPerWindow = 5;
+
+  const recent = (leadHits.get(ip) ?? []).filter((t) => now - t < windowMs);
+  recent.push(now);
+  leadHits.set(ip, recent);
+
+  if (leadHits.size > 2000) leadHits.clear();
+
+  return recent.length > maxPerWindow;
+}
+
 async function sendTelegram(text: string) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
@@ -84,6 +106,12 @@ async function sendEmail(text: string, subject: string) {
 }
 
 export async function POST(request: Request) {
+  // Отсекаем заведомо огромные тела до парсинга JSON
+  const contentLength = Number(request.headers.get("content-length") ?? 0);
+  if (contentLength > 16_384) {
+    return NextResponse.json({ error: "Слишком большая заявка" }, { status: 413 });
+  }
+
   let body: unknown;
   try {
     body = await request.json();
@@ -94,6 +122,13 @@ export async function POST(request: Request) {
   // Простая ловушка для ботов: поле скрыто от пользователя
   if (body && typeof body === "object" && "website" in body && (body as { website?: string }).website) {
     return NextResponse.json({ ok: true });
+  }
+
+  if (isRateLimited(request)) {
+    return NextResponse.json(
+      { error: "Слишком много заявок за одну минуту. Попробуйте позвонить мастеру напрямую." },
+      { status: 429 }
+    );
   }
 
   const parsed = leadSchema.safeParse(body);

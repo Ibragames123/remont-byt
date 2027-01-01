@@ -106,6 +106,17 @@ export function SiteFooter() {
 
         <div className="mt-7 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} Ремонт бытовой техники на дому, Ставрополь и Михайловск</p>
+          <p>
+            Разработка сайта —{" "}
+            <a
+              href="https://t.me/scraxor"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-white/30 underline-offset-4 transition-colors hover:text-white"
+            >
+              @scraxor
+            </a>
+          </p>
           <Link href="/privacy" className="underline decoration-white/30 underline-offset-4 transition-colors hover:text-white">
             Политика конфиденциальности
           </Link>
