@@ -6,7 +6,7 @@ import { CONTACT, whatsappLink } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
 
 const NAV = [
-  { href: "#uslugi", label: "Услуги и цены" },
+  { href: "#uslugi", label: "Услуги" },
   { href: "#process", label: "Как проходит ремонт" },
   { href: "#otzyvy", label: "Отзывы" },
   { href: "#faq", label: "Вопросы" },

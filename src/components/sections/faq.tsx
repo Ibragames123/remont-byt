@@ -1,7 +1,7 @@
 "use client";
 
 import { MessageCircle, Phone, Send } from "lucide-react";
-import { CONTACT, FAQ, whatsappLink } from "@/lib/constants";
+import { CONTACT, FAQ, FREE_NOTE, whatsappLink } from "@/lib/constants";
 import { Reveal } from "@/components/reveal";
 import {
   Accordion,
@@ -69,6 +69,9 @@ export function Faq() {
                 </AccordionItem>
               ))}
             </Accordion>
+            <p className="mt-5 text-center text-xs leading-relaxed text-muted-foreground sm:text-[13px]">
+              {FREE_NOTE}
+            </p>
           </Reveal>
         </div>
       </div>

@@ -31,25 +31,25 @@ export function Hero() {
       <div className="container relative">
         <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
           <div>
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-1.5 text-xs font-semibold tracking-wide text-white/90 sm:text-[13px]">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3.5 py-1.5 text-xs font-extrabold text-emerald-200 sm:text-[13px]">
               <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)]" />
-              Частный мастер · работаю без выходных
+              Выезд и диагностика — 0 ₽
             </div>
 
             <h1 className="text-balance text-[30px] font-extrabold leading-[1.16] tracking-[-0.025em] sm:text-[42px] lg:text-[50px] xl:text-[54px]">
-              Ремонт бытовой техники на дому в Ставрополе —{" "}
-              <span className="text-brand">мастер приедет в день обращения</span>
+              Ремонт бытовой техники на дому в Ставрополь —{" "}
+              <span className="text-brand">выезд и диагностика бесплатно</span>
             </h1>
 
             <p className="mt-5 text-[15px] font-semibold text-white/85 sm:mt-6 sm:text-lg">
-              8 лет опыта · Гарантия 3 месяцев · Диагностика бесплатно
+              8 лет опыта · Гарантия 3 месяцев · Мастер приедет в день обращения
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <Button asChild size="lg" className="w-full sm:w-auto">
                 <a href={CONTACT.phoneHref}>
                   <Phone className="h-[18px] w-[18px]" />
-                  Вызвать мастера
+                  Вызвать мастера бесплатно
                 </a>
               </Button>
               <Button
@@ -89,7 +89,7 @@ export function Hero() {
                 href="#zayavka"
                 className="inline-flex items-center gap-1 font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors hover:text-brand"
               >
-                Написать мастеру
+                Описать проблему
                 <ArrowDownRight className="h-4 w-4" />
               </a>
             </div>
@@ -117,9 +117,9 @@ export function Hero() {
                 <Clock3 className="h-5 w-5" strokeWidth={2.3} />
               </span>
               <div className="leading-snug">
-                <p className="text-sm font-extrabold">Приеду в день обращения</p>
+                <p className="text-sm font-extrabold">Выезд и диагностика — 0 ₽</p>
                 <p className="text-xs text-muted-foreground">
-                  Диагностика бесплатно · цена до ремонта
+                  Стоимость ремонта — только после осмотра
                 </p>
               </div>
             </div>
