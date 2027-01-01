@@ -39,7 +39,7 @@ export function Services() {
               Что ремонтирую на дому
             </h2>
             <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-              Выезд и диагностика по Ставрополю{" "}
+              Выезд и диагностика по Ставрополю и Михайловску{" "}
               <strong className="font-bold text-foreground">бесплатны</strong>.
               Стоимость ремонта называю только после осмотра — до того, как вы согласитесь
               на работу.

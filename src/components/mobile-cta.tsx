@@ -14,7 +14,7 @@ export function MobileCTA() {
           <span>Позвонить</span>
         </a>
         <a
-          href={whatsappLink("Здравствуйте! Нужна помощь с бытовой техникой в Ставрополе.")}
+          href={whatsappLink("Здравствуйте! Нужна помощь с бытовой техникой в Ставрополе и Михайловске.")}
           target="_blank"
           rel="noopener noreferrer"
           className="flex h-12 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#25D366] px-1.5 text-[13px] font-bold text-[#0B2E1B] transition-transform active:scale-[0.98]"

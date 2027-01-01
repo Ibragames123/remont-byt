@@ -158,7 +158,7 @@ export function Hero() {
               data-hero
               className="anime-hidden text-balance text-[30px] font-extrabold leading-[1.16] tracking-[-0.025em] sm:text-[42px] lg:text-[50px] xl:text-[54px]"
             >
-              Ремонт бытовой техники на дому в Ставрополь —{" "}
+              Ремонт бытовой техники на дому в Ставрополе и Михайловске —{" "}
               <span className="bg-gradient-to-r from-cyan-300 via-sky-200 to-orange-300 bg-clip-text text-transparent">
                 выезд и диагностика бесплатно
               </span>
@@ -194,7 +194,7 @@ export function Hero() {
                 >
                   <a
                     href={whatsappLink(
-                      "Здравствуйте! Сломалась бытовая техника, нужен мастер в Ставрополе."
+                      "Здравствуйте! Сломалась бытовая техника, нужен мастер в Ставрополе и Михайловске."
                     )}
                     target="_blank"
                     rel="noopener noreferrer"

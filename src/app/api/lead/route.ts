@@ -89,7 +89,7 @@ export async function POST(request: Request) {
   const createdAt = new Date().toISOString();
 
   const plainText = [
-    "Новая заявка с сайта (ремонт техники, Ставрополь)",
+    "Новая заявка с сайта (ремонт техники, Ставрополь и Михайловск)",
     `Имя: ${name}`,
     `Телефон: ${phone}`,
     `Техника: ${equipment}`,
@@ -98,7 +98,7 @@ export async function POST(request: Request) {
   ].join("\n");
 
   const htmlText = [
-    "<b>Новая заявка с сайта</b> (Ставрополь)",
+    "<b>Новая заявка с сайта</b> (Ставрополь и Михайловск)",
     `Имя: ${escapeHtml(name)}`,
     `Телефон: ${escapeHtml(phone)}`,
     `Техника: ${escapeHtml(equipment)}`,

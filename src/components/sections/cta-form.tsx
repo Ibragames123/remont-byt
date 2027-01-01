@@ -3,9 +3,10 @@ import { CONTACT, FREE_NOTE, whatsappLink } from "@/lib/constants";
 import { Reveal } from "@/components/reveal";
 import { LeadForm } from "@/components/lead-form";
 import { MaxIcon } from "@/components/icons/max-icon";
+import Image from "next/image";
 
 const REASSURANCE = [
-  "Бесплатный выезд по Ставрополю",
+  "Бесплатный выезд по Ставрополю и Михайловску",
   "Бесплатная диагностика на дому",
   "Цена фиксируется до начала ремонта",
   "Гарантия 3 месяца на работу",
@@ -115,6 +116,24 @@ export function CtaForm() {
                     <MaxIcon className="h-[18px] w-[18px]" />
                     MAX
                   </a>
+                </div>
+
+                <div className="mt-5 flex items-center gap-4 border-t border-white/10 pt-5">
+                  <span className="shrink-0 rounded-2xl bg-white p-1.5 shadow-glass">
+                    <Image
+                      src="/images/max-qr.png"
+                      alt="QR-код профиля мастера в MAX"
+                      width={84}
+                      height={84}
+                      className="h-[84px] w-[84px]"
+                    />
+                  </span>
+                  <div>
+                    <p className="text-sm font-extrabold text-white">MAX — отсканируйте QR-код</p>
+                    <p className="mt-1 text-xs leading-relaxed text-white/65">
+                      Наведите камеру телефона на код, чтобы открыть чат со мной в MAX.
+                    </p>
+                  </div>
                 </div>
               </div>
 

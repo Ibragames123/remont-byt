@@ -37,7 +37,7 @@ export function SiteHeader() {
         <a
           href="#top"
           className="flex shrink-0 items-center gap-2.5 rounded-lg focus-visible:ring-2 focus-visible:ring-brand"
-          aria-label="На главную — ремонт бытовой техники в Ставрополе"
+          aria-label="На главную — ремонт бытовой техники в Ставрополе и Михайловске"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#1B2A47] to-ink-deep text-white shadow-sm ring-1 ring-white/10 lg:h-10 lg:w-10">
             <Wrench className="h-[18px] w-[18px] text-brand" strokeWidth={2.4} />
@@ -47,7 +47,7 @@ export function SiteHeader() {
               Мастер на дому
             </span>
             <span className="text-[11px] font-medium text-muted-foreground">
-              Ставрополь · 8 лет опыта
+              Ставрополь и Михайловск · 8 лет опыта
             </span>
           </span>
         </a>

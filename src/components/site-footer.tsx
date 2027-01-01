@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { MapPin, MessageCircle, Phone, Send, Wrench } from "lucide-react";
 import { CONTACT, FREE_NOTE, whatsappLink } from "@/lib/constants";
 import { MaxIcon } from "@/components/icons/max-icon";
@@ -25,7 +26,7 @@ export function SiteFooter() {
             </div>
             <p className="mt-4 text-sm leading-relaxed">
               Ремонт стиральных машин, холодильников, посудомоечных и встраиваемой
-              техники на дому в Ставрополе.
+              техники на дому в Ставрополе и Михайловске.
             </p>
           </div>
 
@@ -68,6 +69,21 @@ export function SiteFooter() {
                 MAX
               </a>
             </div>
+
+            <div className="mt-4 flex items-center gap-3">
+              <span className="shrink-0 rounded-xl bg-white p-1">
+                <Image
+                  src="/images/max-qr.png"
+                  alt="QR-код профиля мастера в MAX"
+                  width={64}
+                  height={64}
+                  className="h-16 w-16"
+                />
+              </span>
+              <p className="text-xs leading-relaxed">
+                Отсканируйте QR-код камерой телефона, чтобы написать мне в MAX
+              </p>
+            </div>
           </div>
 
           <div>
@@ -98,7 +114,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-7 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} Ремонт бытовой техники на дому, Ставрополь</p>
+          <p>© {new Date().getFullYear()} Ремонт бытовой техники на дому, Ставрополь и Михайловск</p>
           <Link href="/privacy" className="underline decoration-white/30 underline-offset-4 transition-colors hover:text-white">
             Политика конфиденциальности
           </Link>
