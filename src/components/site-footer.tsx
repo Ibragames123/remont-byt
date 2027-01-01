@@ -4,8 +4,16 @@ import { CONTACT, FREE_NOTE, whatsappLink } from "@/lib/constants";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-white/10 bg-[#091321] pb-28 pt-10 text-white/75 lg:pb-10 lg:pt-12">
-      <div className="container">
+    <footer className="relative overflow-hidden bg-[#05080F] pb-28 pt-10 text-white/75 lg:pb-10 lg:pt-12">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/40 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-32 right-1/4 h-[240px] w-[420px] rounded-full bg-violet-600/15 blur-[100px]"
+      />
+      <div className="container relative">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="flex items-center gap-2.5">

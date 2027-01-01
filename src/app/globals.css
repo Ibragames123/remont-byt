@@ -4,22 +4,52 @@
 
 @layer base {
   :root {
-    --background: 210 33% 98%;
-    --foreground: 216 52% 14%;
+    color-scheme: light;
+    --background: 220 35% 97%;
+    --foreground: 222 47% 11%;
     --card: 0 0% 100%;
-    --card-foreground: 216 52% 14%;
-    --primary: 19 75% 54%;
+    --card-foreground: 222 47% 11%;
+    --primary: 19 82% 50%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 214 40% 95%;
-    --secondary-foreground: 216 52% 14%;
-    --muted: 210 30% 95%;
-    --muted-foreground: 215 16% 42%;
-    --accent: 19 100% 96%;
-    --accent-foreground: 19 75% 42%;
-    --border: 214 25% 89%;
-    --input: 214 25% 88%;
-    --ring: 19 75% 54%;
+    --brand-hover: 17 80% 44%;
+    --brand-light: 24 100% 95%;
+    --ink: 222 47% 13%;
+    --ink-deep: 222 52% 9%;
+    --ink-soft: 220 30% 30%;
+    --secondary: 220 28% 94%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 220 25% 94%;
+    --muted-foreground: 219 13% 43%;
+    --accent: 24 100% 95%;
+    --accent-foreground: 17 80% 40%;
+    --border: 220 18% 89%;
+    --input: 220 16% 86%;
+    --ring: 19 82% 50%;
     --radius: 1rem;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --background: 222 48% 6%;
+    --foreground: 220 32% 94%;
+    --card: 222 36% 10.5%;
+    --card-foreground: 220 32% 96%;
+    --primary: 20 88% 55%;
+    --primary-foreground: 0 0% 100%;
+    --brand-hover: 20 90% 62%;
+    --brand-light: 20 70% 15%;
+    --ink: 222 38% 17%;
+    --ink-deep: 222 52% 4.5%;
+    --ink-soft: 222 32% 27%;
+    --secondary: 222 30% 15%;
+    --secondary-foreground: 220 32% 94%;
+    --muted: 222 28% 13%;
+    --muted-foreground: 218 15% 67%;
+    --accent: 222 32% 16%;
+    --accent-foreground: 24 95% 72%;
+    --border: 220 22% 21%;
+    --input: 220 20% 26%;
+    --ring: 20 88% 55%;
   }
 
   * {
@@ -34,14 +64,44 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    transition: background-color 0.35s ease, color 0.35s ease;
   }
 
   ::selection {
-    @apply bg-brand/20 text-ink;
+    @apply bg-brand/25;
   }
 
   :focus-visible {
     @apply outline-none ring-2 ring-brand ring-offset-2 ring-offset-background;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+}
+
+/* Плавный переход цветов при переключении темы (класс ставит ThemeToggle на 400 мс) */
+html.theming *,
+html.theming *::before,
+html.theming *::after {
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease,
+    fill 0.35s ease, stroke 0.35s ease !important;
+}
+
+/* Начальное состояние анимируемых Anime.js элементов hero.
+   Видимость без JS и при reduced-motion гарантирует, что контент не скроется. */
+@media (prefers-reduced-motion: no-preference) {
+  .anime-hidden {
+    opacity: 0;
   }
 }
 
@@ -83,5 +143,8 @@ html.lenis body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .anime-hidden {
+    opacity: 1 !important;
   }
 }

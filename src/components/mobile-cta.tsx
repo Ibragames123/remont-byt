@@ -3,7 +3,7 @@ import { CONTACT, whatsappLink } from "@/lib/constants";
 
 export function MobileCTA() {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-white/95 px-3 pb-[max(0.65rem,env(safe-area-inset-bottom))] pt-2.5 shadow-[0_-8px_30px_-18px_rgba(18,32,56,0.35)] backdrop-blur-md lg:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-card/95 px-3 pb-[max(0.65rem,env(safe-area-inset-bottom))] pt-2.5 shadow-[0_-8px_30px_-18px_rgba(5,10,24,0.45)] backdrop-blur-md lg:hidden">
       <div className="flex items-center gap-2">
         <a
           href={CONTACT.phoneHref}

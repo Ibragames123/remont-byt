@@ -14,7 +14,7 @@ const AccordionItem = React.forwardRef<
   <AccordionPrimitive.Item
     ref={ref}
     className={cn(
-      "rounded-2xl border border-border/80 bg-white px-5 shadow-card transition-colors data-[state=open]:border-ink/20 sm:px-6",
+      "rounded-2xl border border-border/80 bg-card px-5 shadow-card transition-colors data-[state=open]:border-brand/35 sm:px-6",
       className
     )}
     {...props}
@@ -30,13 +30,13 @@ const AccordionTrigger = React.forwardRef<
     <AccordionPrimitive.Trigger
       ref={ref}
       className={cn(
-        "group flex flex-1 items-center justify-between gap-4 py-5 text-left text-base font-bold text-ink transition-colors hover:text-brand sm:text-[17px] [&[data-state=open]>svg]:rotate-45",
+        "group flex flex-1 items-center justify-between gap-4 py-5 text-left text-base font-bold text-foreground transition-colors hover:text-brand sm:text-[17px] [&[data-state=open]>svg]:rotate-45",
         className
       )}
       {...props}
     >
       {children}
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink/5 text-ink transition-colors group-hover:bg-brand-light group-hover:text-brand">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-muted text-foreground transition-colors group-hover:bg-brand-light group-hover:text-brand">
         <Plus className="h-4 w-4 transition-transform duration-200" />
       </span>
     </AccordionPrimitive.Trigger>

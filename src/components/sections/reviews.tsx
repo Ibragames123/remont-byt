@@ -4,15 +4,19 @@ import { Reveal } from "@/components/reveal";
 
 export function Reviews() {
   return (
-    <section id="otzyvy" className="scroll-mt-20 bg-background py-16 sm:py-24">
-      <div className="container">
+    <section id="otzyvy" className="relative scroll-mt-20 overflow-hidden py-16 sm:py-24">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-40 top-40 h-[340px] w-[340px] rounded-full bg-amber-400/10 blur-[110px]"
+      />
+      <div className="container relative">
         <Reveal>
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
-              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-brand sm:text-[13px]">
+              <p className="bg-gradient-to-r from-cyan-600 to-violet-600 bg-clip-text text-xs font-extrabold uppercase tracking-[0.16em] text-transparent dark:from-cyan-300 dark:to-violet-300 sm:text-[13px]">
                 Отзывы клиентов
               </p>
-              <h2 className="mt-3 text-balance text-[28px] font-extrabold leading-[1.18] tracking-[-0.02em] text-ink sm:text-4xl lg:text-[42px]">
+              <h2 className="mt-3 text-balance text-[28px] font-extrabold leading-[1.18] tracking-[-0.02em] text-foreground sm:text-4xl lg:text-[42px]">
                 Что говорят после ремонта
               </h2>
               <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
@@ -20,13 +24,13 @@ export function Reviews() {
                 не так, клиент всегда может вернуться.
               </p>
             </div>
-            <div className="inline-flex shrink-0 items-center gap-2 self-start rounded-2xl border border-border bg-white px-4 py-3 shadow-card sm:self-auto">
+            <div className="inline-flex shrink-0 items-center gap-2 self-start rounded-2xl border border-border bg-card px-4 py-3 shadow-card sm:self-auto">
               <div className="flex gap-0.5 text-amber-500" aria-hidden="true">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star key={i} className="h-4 w-4 fill-current" />
                 ))}
               </div>
-              <span className="text-sm font-extrabold text-ink">5.0</span>
+              <span className="text-sm font-extrabold text-foreground">5.0</span>
               <span className="text-xs text-muted-foreground">из 5</span>
             </div>
           </div>
@@ -35,7 +39,7 @@ export function Reviews() {
         <div className="mt-10 grid gap-4 sm:mt-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {REVIEWS.map((review, index) => (
             <Reveal key={review.name + review.date} delay={index * 0.05}>
-              <article className="flex h-full flex-col rounded-2xl border border-border/80 bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
+              <article className="flex h-full flex-col rounded-2xl border border-border/80 bg-card p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand/35 hover:shadow-lift">
                 <div
                   className="flex items-center gap-0.5 text-amber-500"
                   aria-label={`Оценка ${review.rating} из 5`}
@@ -44,7 +48,7 @@ export function Reviews() {
                     <Star key={i} className="h-4 w-4 fill-current" aria-hidden="true" />
                   ))}
                 </div>
-                <p className="mt-4 flex-1 text-[14px] leading-[1.7] text-ink-soft sm:text-[15px]">
+                <p className="mt-4 flex-1 text-[14px] leading-[1.7] text-foreground/80 sm:text-[15px]">
                   «{review.text}»
                 </p>
                 <div className="mt-5 flex items-center gap-3 border-t border-border/70 pt-4">
@@ -55,7 +59,7 @@ export function Reviews() {
                     {review.initials}
                   </span>
                   <div className="min-w-0">
-                    <p className="text-sm font-extrabold text-ink">{review.name}</p>
+                    <p className="text-sm font-extrabold text-foreground">{review.name}</p>
                     <p className="truncate text-xs text-muted-foreground">
                       {review.district} · {review.date}
                     </p>
