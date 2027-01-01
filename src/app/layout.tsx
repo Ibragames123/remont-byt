@@ -13,9 +13,9 @@ const SITE_NAME = "Ремонт бытовой техники на дому в �
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title:
-    "Ремонт бытовой техники на дому в Ставрополе — мастер приедет в день обращения",
+    "Ремонт бытовой техники на дому в Ставрополь — выезд и диагностика бесплатно",
   description:
-    "Частный мастер по ремонту стиральных машин, холодильников, посудомоечных и встраиваемой техники в Ставрополе. 8 лет опыта, диагностика бесплатно, гарантия 3 месяца, выезд в день обращения.",
+    "Частный мастер по ремонту стиральных машин, холодильников, посудомоечных и встраиваемой техники в Ставрополе. 8 лет опыта, бесплатный выезд и диагностика, гарантия 3 месяца. Стоимость ремонта — после осмотра.",
   keywords: [
     "ремонт бытовой техники Ставрополь",
     "ремонт стиральных машин Ставрополь",
@@ -30,9 +30,9 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: SITE_NAME,
     title:
-      "Ремонт бытовой техники на дому в Ставрополе — мастер приедет в день обращения",
+      "Ремонт бытовой техники на дому в Ставрополь — выезд и диагностика бесплатно",
     description:
-      "8 лет опыта · Гарантия 3 месяцев · Диагностика бесплатно. Ремонт при вас, цена известна до начала работ.",
+      "8 лет опыта · Гарантия 3 месяцев · Мастер приедет в день обращения. Выезд и диагностика — 0 ₽, стоимость ремонта после осмотра.",
     images: [
       {
         url: "/images/master-hero.jpg",
@@ -62,11 +62,10 @@ const structuredData = {
       "@id": `${SITE_URL}/#business`,
       name: SITE_NAME,
       description:
-        "Частный мастер по ремонту бытовой техники на дому в Ставрополе. Диагностика бесплатно, гарантия 3 месяца, выезд в день обращения.",
+        "Частный мастер по ремонту бытовой техники на дому в Ставрополе. Выезд и диагностика бесплатны, гарантия 3 месяца, мастер приедет в день обращения. Стоимость ремонта определяется после осмотра.",
       telephone: CONTACT.phoneDisplay,
       image: `${SITE_URL}/images/master-hero.jpg`,
       url: SITE_URL,
-      priceRange: "₽₽",
       address: {
         "@type": "PostalAddress",
         addressLocality: CONTACT.city,
@@ -97,30 +96,22 @@ const structuredData = {
       "@id": `${SITE_URL}/#service`,
       name: "Ремонт бытовой техники на дому",
       serviceType: "Ремонт бытовой техники",
+      description:
+        "Выезд и диагностика бесплатны (0 ₽). Стоимость ремонта определяется после осмотра и согласуется с клиентом до начала работ.",
       provider: { "@id": `${SITE_URL}/#business` },
       areaServed: {
         "@type": "City",
         name: CONTACT.city,
       },
-      offers: {
-        "@type": "AggregateOffer",
-        priceCurrency: "RUB",
-        lowPrice: "1500",
-        offerCount: SERVICES.length,
-        availability: "https://schema.org/InStock",
-      },
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Виды ремонта бытовой техники",
         itemListElement: SERVICES.map((service) => ({
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: `Ремонт: ${service.title}`,
-          },
-          priceCurrency: "RUB",
-          price: service.priceFrom.replace(/[^\d]/g, ""),
-          description: `Стоимость от ${service.priceFrom}, диагностика бесплатно`,
+          "@type": "Service",
+          name: `Ремонт: ${service.title}`,
+          description:
+            "Выезд и диагностика бесплатны; стоимость ремонта определяется после осмотра",
+          provider: { "@id": `${SITE_URL}/#business` },
         })),
       },
     },

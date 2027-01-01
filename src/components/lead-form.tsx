@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Check, CheckCircle2, Loader2, Phone } from "lucide-react";
-import { CONTACT, EQUIPMENT_OPTIONS } from "@/lib/constants";
+import { CONTACT, EQUIPMENT_OPTIONS, FREE_NOTE } from "@/lib/constants";
 import { formatRussianPhone } from "@/lib/phone";
 import { leadSchema, type LeadFormValues } from "@/lib/schema";
 import { Button } from "@/components/ui/button";
@@ -79,7 +79,7 @@ export function LeadForm() {
         <h3 className="mt-5 text-2xl font-extrabold text-ink">Заявка принята</h3>
         <p className="mx-auto mt-3 max-w-sm text-[15px] leading-relaxed text-muted-foreground">
           Спасибо! Перезвоню в течение 15 минут, чтобы уточнить адрес и удобное время
-          выезда.
+          бесплатного выезда и диагностики.
         </p>
         <Button asChild variant="outline" className="mt-6">
           <a href={CONTACT.phoneHref}>
@@ -235,11 +235,17 @@ export function LeadForm() {
         ) : (
           <>
             <Check className="h-4 w-4" />
-            Отправить заявку
+            Вызвать мастера бесплатно
           </>
         )}
       </Button>
-      <p className="mt-3 text-center text-xs text-muted-foreground">
+      <p className="mt-3 text-center text-xs font-semibold leading-relaxed text-ink-soft">
+        Выезд и диагностика — 0 ₽. Стоимость ремонта мастер назовёт после осмотра.
+      </p>
+      <p className="mt-2 text-center text-[11px] leading-relaxed text-muted-foreground">
+        {FREE_NOTE}
+      </p>
+      <p className="mt-2 text-center text-[11px] text-muted-foreground">
         Без спама и звонков от посредников · перезвоню только я
       </p>
     </form>

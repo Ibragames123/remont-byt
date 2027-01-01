@@ -7,7 +7,7 @@ import {
   WashingMachine,
   type LucideIcon,
 } from "lucide-react";
-import { SERVICES } from "@/lib/constants";
+import { FREE_NOTE, SERVICE_COST_NOTE, SERVICES } from "@/lib/constants";
 import { Reveal } from "@/components/reveal";
 import { Button } from "@/components/ui/button";
 
@@ -25,15 +25,15 @@ export function Services() {
         <Reveal>
           <div className="max-w-2xl">
             <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-brand sm:text-[13px]">
-              Услуги и цены
+              Услуги
             </p>
             <h2 className="mt-3 text-balance text-[28px] font-extrabold leading-[1.18] tracking-[-0.02em] text-ink sm:text-4xl lg:text-[42px]">
-              Что ремонтирую и сколько это стоит
+              Что ремонтирую на дому
             </h2>
             <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-              Цены указаны <strong className="font-bold text-ink">«от» — за работу</strong>.
-              Точную стоимость называю после диагностики, до начала ремонта. Запчасти
-              покупаем только если вы согласны.
+              Выезд и диагностика по Ставрополю <strong className="font-bold text-ink">бесплатны</strong>.
+              Стоимость ремонта называю только после осмотра — до того, как вы согласитесь
+              на работу.
             </p>
           </div>
         </Reveal>
@@ -48,19 +48,19 @@ export function Services() {
                     <span className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-2xl bg-brand-light text-brand transition-colors duration-300 group-hover:bg-ink group-hover:text-brand">
                       <Icon className="h-6 w-6" strokeWidth={1.9} />
                     </span>
-                    <div className="text-right">
-                      <p className="text-xs font-semibold text-muted-foreground">от</p>
-                      <p className="text-2xl font-extrabold tracking-tight text-ink sm:text-[28px]">
-                        {service.priceFrom}
-                      </p>
-                    </div>
+                    <span className="rounded-full bg-emerald-50 px-3 py-1.5 text-[11px] font-extrabold text-emerald-700">
+                      Выезд 0 ₽
+                    </span>
                   </div>
 
                   <h3 className="mt-5 text-xl font-extrabold text-ink sm:text-[22px]">
                     {service.title}
                   </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {service.description}
+                  </p>
 
-                  <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  <p className="mt-5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                     Частые поломки
                   </p>
                   <ul className="mt-3 space-y-2.5">
@@ -75,15 +75,13 @@ export function Services() {
                     ))}
                   </ul>
 
-                  <div className="mt-6 flex items-center justify-between gap-3 border-t border-border/70 pt-4">
-                    <span className="text-xs font-semibold text-muted-foreground">
-                      Диагностика бесплатно
-                    </span>
+                  <div className="mt-6 border-t border-border/70 pt-4">
+                    <p className="text-sm font-bold text-ink">{SERVICE_COST_NOTE}</p>
                     <a
                       href="#zayavka"
-                      className="inline-flex items-center gap-1 text-sm font-bold text-brand transition-colors hover:text-brand-hover"
+                      className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-brand transition-colors hover:text-brand-hover"
                     >
-                      Вызвать мастера
+                      Узнать стоимость
                       <ArrowUpRight className="h-4 w-4" />
                     </a>
                   </div>
@@ -100,14 +98,19 @@ export function Services() {
                 Не нашли свою поломку или технику?
               </p>
               <p className="mt-1 text-sm text-white/75">
-                Опишите, что случилось — подскажу по телефону, что можно сделать и примерно сколько это стоит.
+                Опишите, что случилось — подскажу, что можно сделать, а точную стоимость
+                назову после бесплатного осмотра.
               </p>
             </div>
             <Button asChild className="w-full shrink-0 sm:w-auto">
-              <a href="#zayavka">Описать проблему</a>
+              <a href="#zayavka">Вызвать мастера бесплатно</a>
             </Button>
           </div>
         </Reveal>
+
+        <p className="mt-5 text-center text-xs leading-relaxed text-muted-foreground sm:text-[13px]">
+          {FREE_NOTE}
+        </p>
       </div>
     </section>
   );

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { MapPin, MessageCircle, Phone, Send, Wrench } from "lucide-react";
-import { CONTACT, whatsappLink } from "@/lib/constants";
+import { CONTACT, FREE_NOTE, whatsappLink } from "@/lib/constants";
 
 export function SiteFooter() {
   return (
@@ -74,7 +74,11 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row sm:items-center">
+        <div className="mt-10 rounded-2xl border border-white/15 bg-white/[0.06] px-5 py-4 text-xs leading-relaxed text-white/85 sm:text-[13px]">
+          {FREE_NOTE}
+        </div>
+
+        <div className="mt-7 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} Ремонт бытовой техники на дому, Ставрополь</p>
           <Link href="/privacy" className="underline decoration-white/30 underline-offset-4 transition-colors hover:text-white">
             Политика конфиденциальности

@@ -1,6 +1,6 @@
 import {
-  Clock3,
   Eye,
+  MapPin,
   PackageCheck,
   ShieldCheck,
   Stethoscope,
@@ -11,12 +11,12 @@ import { TRUST_ITEMS } from "@/lib/constants";
 import { Reveal } from "@/components/reveal";
 
 const ICONS: Record<string, LucideIcon> = {
-  clock: Clock3,
+  pin: MapPin,
   stethoscope: Stethoscope,
+  wallet: Wallet,
   shield: ShieldCheck,
   eye: Eye,
   package: PackageCheck,
-  wallet: Wallet,
 };
 
 export function Trust() {

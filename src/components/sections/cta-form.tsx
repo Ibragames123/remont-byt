@@ -1,12 +1,12 @@
 import { Check, MessageCircle, Phone, Send } from "lucide-react";
-import { CONTACT, whatsappLink } from "@/lib/constants";
+import { CONTACT, FREE_NOTE, whatsappLink } from "@/lib/constants";
 import { Reveal } from "@/components/reveal";
 import { LeadForm } from "@/components/lead-form";
 
 const REASSURANCE = [
-  "Бесплатная диагностика и выезд",
-  "Цена известна до начала ремонта",
-  "Оплата только после результата",
+  "Бесплатный выезд по Ставрополю",
+  "Бесплатная диагностика на дому",
+  "Цена фиксируется до начала ремонта",
   "Гарантия 3 месяца на работу",
 ];
 
@@ -30,14 +30,16 @@ export function CtaForm() {
           <Reveal>
             <div className="lg:pt-4">
               <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-brand sm:text-[13px]">
-                Вызвать мастера
+                Вызвать мастера бесплатно
               </p>
               <h2 className="mt-3 text-balance text-[28px] font-extrabold leading-[1.18] tracking-[-0.02em] sm:text-4xl lg:text-[42px]">
-                Опишите проблему — мастер перезвонит в течение 15 минут
+                Опишите проблему — мастер перезвонит в течение 15 минут и назовет
+                предварительную стоимость по телефону
               </h2>
               <p className="mt-4 text-[15px] leading-relaxed text-white/75 sm:text-base">
-                Расскажите, что случилось с техникой. Я сам перезвоню, подскажу ориентир
-                по цене и назову время, когда смогу приехать.
+                Расскажите, что случилось с техникой. Я сам перезвоню, подскажу, что можно
+                сделать, и назову время бесплатного выезда. Точную цену — после осмотра,
+                до начала работ.
               </p>
 
               <ul className="mt-7 space-y-3">
