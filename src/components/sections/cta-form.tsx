@@ -1,0 +1,96 @@
+import { Check, MessageCircle, Phone, Send } from "lucide-react";
+import { CONTACT, whatsappLink } from "@/lib/constants";
+import { Reveal } from "@/components/reveal";
+import { LeadForm } from "@/components/lead-form";
+
+const REASSURANCE = [
+  "Бесплатная диагностика и выезд",
+  "Цена известна до начала ремонта",
+  "Оплата только после результата",
+  "Гарантия 3 месяца на работу",
+];
+
+export function CtaForm() {
+  return (
+    <section
+      id="zayavka"
+      className="relative scroll-mt-20 overflow-hidden bg-ink-deep py-16 text-white sm:py-24"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-32 top-0 h-[420px] w-[420px] rounded-full bg-brand/15 blur-[100px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-40 right-0 h-[420px] w-[420px] rounded-full bg-sky-500/10 blur-[110px]"
+      />
+
+      <div className="container relative">
+        <div className="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+          <Reveal>
+            <div className="lg:pt-4">
+              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-brand sm:text-[13px]">
+                Вызвать мастера
+              </p>
+              <h2 className="mt-3 text-balance text-[28px] font-extrabold leading-[1.18] tracking-[-0.02em] sm:text-4xl lg:text-[42px]">
+                Опишите проблему — мастер перезвонит в течение 15 минут
+              </h2>
+              <p className="mt-4 text-[15px] leading-relaxed text-white/75 sm:text-base">
+                Расскажите, что случилось с техникой. Я сам перезвоню, подскажу ориентир
+                по цене и назову время, когда смогу приехать.
+              </p>
+
+              <ul className="mt-7 space-y-3">
+                {REASSURANCE.map((item) => (
+                  <li key={item} className="flex items-center gap-2.5 text-sm font-medium text-white/90">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/20 text-brand">
+                      <Check className="h-3.5 w-3.5" strokeWidth={3} />
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-9 rounded-2xl border border-white/15 bg-white/[0.06] p-5">
+                <p className="text-xs font-semibold uppercase tracking-wide text-white/60">
+                  Или свяжитесь напрямую
+                </p>
+                <a
+                  href={CONTACT.phoneHref}
+                  className="mt-2 inline-flex items-center gap-2.5 text-xl font-extrabold text-white transition-colors hover:text-brand sm:text-2xl"
+                >
+                  <Phone className="h-5 w-5 text-brand" />
+                  {CONTACT.phoneDisplay}
+                </a>
+                <div className="mt-4 flex flex-wrap gap-2.5">
+                  <a
+                    href={whatsappLink("Здравствуйте! Хочу вызвать мастера по ремонту техники.")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#25D366] px-4 text-sm font-bold text-[#0B2E1B] transition-transform hover:-translate-y-0.5"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    WhatsApp
+                  </a>
+                  <a
+                    href={CONTACT.telegram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-10 items-center gap-2 rounded-xl bg-white/10 px-4 text-sm font-bold text-white ring-1 ring-white/20 transition-colors hover:bg-white/20"
+                  >
+                    <Send className="h-4 w-4 text-sky-400" />
+                    Telegram
+                  </a>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <LeadForm />
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
