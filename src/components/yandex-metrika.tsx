@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import Script from "next/script";
 
 declare global {
   interface Window {
@@ -15,6 +14,8 @@ declare global {
  * в .env.local на сервере (номер счётчика). Важно: NEXT_PUBLIC_* встраивается
  * в бандл при сборке — после изменения переменной нужна пересборка.
  * Без переменной компонент ничего не рендерит (dev/preview статистику не портят).
+ * Скрипт ставится beforeInteractive в <head>: так Метрика успевает отправить
+ * просмотр, даже если посетитель сразу закрыл страницу (рекомендация Яндекса).
  *
  * Цели (создаются в кабинете Метрики как «JavaScript-событие»):
  * - lead_submit — успешная отправка формы заявки;
@@ -72,18 +73,15 @@ export function YandexMetrika() {
 
   if (!HAS_COUNTER || isAdmin) return null;
 
+  // Сам инлайн-скрипт счётчика рендерится первым в <body> напрямую из root layout
+  // серверной разметкой, здесь остаётся только noscript-пиксель.
   return (
-    <>
-      <Script id="yandex-metrika" strategy="afterInteractive">
-        {`(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=${COUNTER_ID}','ym');ym(${COUNTER_ID},'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});`}
-      </Script>
-      <noscript>
-        <img
-          src={`https://mc.yandex.ru/watch/${COUNTER_ID}`}
-          style={{ position: "absolute", left: "-9999px" }}
-          alt=""
-        />
-      </noscript>
-    </>
+    <noscript>
+      <img
+        src={`https://mc.yandex.ru/watch/${COUNTER_ID}`}
+        style={{ position: "absolute", left: "-9999px" }}
+        alt=""
+      />
+    </noscript>
   );
 }
