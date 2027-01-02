@@ -123,6 +123,7 @@ const structuredData = {
         itemListElement: SERVICES.map((service) => ({
           "@type": "Service",
           name: `Ремонт: ${service.title}`,
+          url: `${SITE_URL}/${service.slug}`,
           description:
             "Выезд и диагностика бесплатны; стоимость ремонта определяется после осмотра",
           provider: { "@id": `${SITE_URL}/#business` },

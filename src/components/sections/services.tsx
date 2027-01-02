@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   ArrowUpRight,
   Check,
@@ -91,13 +92,22 @@ export function Services() {
 
                   <div className="mt-6 border-t border-border/70 pt-4">
                     <p className="text-sm font-bold text-foreground">{SERVICE_COST_NOTE}</p>
-                    <a
-                      href="#zayavka"
-                      className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-brand transition-colors hover:text-brand-hover"
-                    >
-                      Узнать стоимость
-                      <ArrowUpRight className="h-4 w-4" />
-                    </a>
+                    <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
+                      <a
+                        href="#zayavka"
+                        className="inline-flex items-center gap-1 text-sm font-bold text-brand transition-colors hover:text-brand-hover"
+                      >
+                        Узнать стоимость
+                        <ArrowUpRight className="h-4 w-4" />
+                      </a>
+                      <Link
+                        href={`/${service.slug}`}
+                        className="inline-flex items-center gap-1 text-sm font-bold text-foreground/70 transition-colors hover:text-foreground"
+                      >
+                        Подробнее
+                        <ArrowUpRight className="h-4 w-4" />
+                      </Link>
+                    </div>
                   </div>
                 </article>
               </Reveal>
