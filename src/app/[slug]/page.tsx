@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, CheckCircle2, ChevronRight, MessageCircle, Phone } from "lucide-react";
 import { CONTACT, FREE_NOTE, PROCESS_STEPS, SERVICES, whatsappLink } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
@@ -127,7 +128,9 @@ export default async function ServicePage({
             </ol>
           </nav>
 
-          <span className="mt-6 inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-3.5 py-1.5 text-xs font-bold text-emerald-700 ring-1 ring-emerald-500/25 dark:text-emerald-300 sm:text-[13px]">
+          <div className="mt-8 grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+          <div>
+          <span className="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-3.5 py-1.5 text-xs font-bold text-emerald-700 ring-1 ring-emerald-500/25 dark:text-emerald-300 sm:text-[13px]">
             <span className="h-2 w-2 rounded-full bg-emerald-500" />
             Выезд и диагностика — 0 ₽
           </span>
@@ -175,6 +178,33 @@ export default async function ServicePage({
                 Написать в MAX
               </a>
             </Button>
+          </div>
+          </div>
+
+          <figure className="relative mx-auto w-full max-w-[560px] lg:max-w-none">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-6 rounded-[2rem] bg-cyan-500/10 blur-[40px] sm:blur-[80px]"
+            />
+            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-glass ring-1 ring-white/10">
+              <Image
+                src={service.image}
+                alt={service.imageAlt}
+                fill
+                sizes="(min-width: 1024px) 560px, 100vw"
+                className="object-cover"
+                priority
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/55 to-transparent"
+              />
+            </div>
+            <figcaption className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-black/45 px-3.5 py-1.5 text-xs font-bold text-white ring-1 ring-white/20 backdrop-blur-sm">
+              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+              Выезд в день обращения · гарантия 3 месяца
+            </figcaption>
+          </figure>
           </div>
         </div>
       </section>
