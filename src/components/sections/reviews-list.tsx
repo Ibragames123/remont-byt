@@ -64,7 +64,8 @@ function ReviewCard({
 
 /**
  * Список отзывов в двух режимах:
- * - по умолчанию горизонтальная лента с автопрокруткой (не тянет страницу вниз);
+ * - по умолчанию горизонтальная лента во всю ширину экрана с автопрокруткой
+ *   (не тянет страницу вниз);
  * - «Раскрыть все отзывы» — обычная сетка, «Свернуть» возвращает ленту.
  *
  * Автопрокрутка — программная прокрутка контейнера с дублированием набора:
@@ -153,28 +154,29 @@ export function ReviewsList({ reviews }: { reviews: ReviewItem[] }) {
           role="region"
           aria-label="Отзывы клиентов. Горизонтальная лента, можно прокручивать вручную"
           tabIndex={0}
-          className="relative -mx-4 mt-10 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [touch-action:pan-x_pan-y] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:-mx-6 sm:mt-12 sm:px-6 [&::-webkit-scrollbar]:hidden"
+          className="relative ml-[calc(50%_-_50vw)] mt-10 w-screen max-w-[100vw] overflow-x-auto overflow-y-hidden px-5 pb-2 [scrollbar-width:none] [touch-action:pan-x_pan-y] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:mt-12 [&::-webkit-scrollbar]:hidden"
           onPointerEnter={(event) => {
             if (event.pointerType !== "touch") pauseAutoScroll();
           }}
           onPointerLeave={(event) => {
-            if (event.pointerType !== "touch") resumeAutoScroll();
+            // Курсор убрали с ленты — автопрокрутка почти сразу продолжается
+            if (event.pointerType !== "touch") resumeAutoScroll(300);
           }}
           onPointerDown={pauseAutoScroll}
-          onPointerUp={() => resumeAutoScroll()}
-          onPointerCancel={() => resumeAutoScroll()}
+          onPointerUp={() => resumeAutoScroll(1500)}
+          onPointerCancel={() => resumeAutoScroll(1500)}
           onFocus={pauseAutoScroll}
-          onBlur={() => resumeAutoScroll()}
+          onBlur={() => resumeAutoScroll(800)}
           onWheel={() => {
-            resumeAtRef.current = Date.now() + 2500;
+            resumeAtRef.current = Date.now() + 2000;
           }}
         >
-          <div className="flex w-max gap-4 pr-4 lg:gap-5">
+          <div className="flex w-max gap-4 pr-5 lg:gap-5">
             {reviews.map((review) => (
               <ReviewCard
                 key={review.id ?? `${review.name}-${review.date}`}
                 review={review}
-                className="w-[82vw] max-w-[340px] shrink-0 sm:w-[340px]"
+                className="w-[85vw] max-w-[340px] shrink-0 sm:w-[340px]"
               />
             ))}
             {reviews.map((review, index) => (
@@ -183,7 +185,7 @@ export function ReviewsList({ reviews }: { reviews: ReviewItem[] }) {
                 review={review}
                 ariaHidden
                 loopPoint={index === 0}
-                className="w-[82vw] max-w-[340px] shrink-0 sm:w-[340px]"
+                className="w-[85vw] max-w-[340px] shrink-0 sm:w-[340px]"
               />
             ))}
           </div>
