@@ -3,6 +3,9 @@ import { REVIEWS } from "@/lib/constants";
 import { Reveal } from "@/components/reveal";
 
 export function Reviews() {
+  const averageRating =
+    REVIEWS.reduce((sum, review) => sum + review.rating, 0) / REVIEWS.length;
+
   return (
     <section id="otzyvy" className="relative scroll-mt-20 overflow-hidden py-16 sm:py-24">
       <div
@@ -30,7 +33,7 @@ export function Reviews() {
                   <Star key={i} className="h-4 w-4 fill-current" />
                 ))}
               </div>
-              <span className="text-sm font-extrabold text-foreground">5.0</span>
+              <span className="text-sm font-extrabold text-foreground">{averageRating.toFixed(1)}</span>
               <span className="text-xs text-muted-foreground">из 5</span>
             </div>
           </div>
