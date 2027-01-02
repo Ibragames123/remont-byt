@@ -200,6 +200,7 @@ export default async function ServicePage({
                 sizes="(min-width: 1024px) 560px, 100vw"
                 className="object-cover"
                 priority
+                fetchPriority="high"
               />
               <div
                 aria-hidden="true"
