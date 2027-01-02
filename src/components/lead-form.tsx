@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { trackMetrikaGoal } from "@/components/yandex-metrika";
 
 export function LeadForm() {
   const [serverError, setServerError] = useState<string | null>(null);
@@ -72,6 +73,7 @@ export function LeadForm() {
 
       // Сервер отправил заявку в Telegram-бота и присвоил ей порядковый номер
       if (typeof data?.number === "number") setLeadNumber(data.number);
+      trackMetrikaGoal("lead_submit");
       setSubmitted(true);
     } catch {
       setServerError("Проверьте подключение к интернету или позвоните мастеру напрямую.");

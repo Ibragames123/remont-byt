@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { MobileCTA } from "@/components/mobile-cta";
 import { SeasonalTheme } from "@/components/seasonal-theme";
+import { YandexMetrika } from "@/components/yandex-metrika";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://remont-byt-stavropol.ru";
 const SITE_NAME = "Ремонт бытовой техники на дому в Ставрополе и Михайловске";
@@ -162,6 +163,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         <SmoothScroll />
+        <YandexMetrika />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-[#F0763A] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[#231006]"
