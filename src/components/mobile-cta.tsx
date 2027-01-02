@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUpRight, MessageCircle, Phone } from "lucide-react";
 import { CONTACT, whatsappLink } from "@/lib/constants";
 
@@ -23,14 +24,14 @@ export function MobileCTA() {
           <MessageCircle className="h-4 w-4 shrink-0" />
           <span>WhatsApp</span>
         </a>
-        <a
-          href="#zayavka"
+        <Link
+          href="/#zayavka"
           className="flex h-12 min-w-0 flex-1 items-center justify-center gap-1 rounded-xl bg-brand px-1.5 text-[13px] font-bold text-white transition-transform active:scale-[0.98]"
           aria-label="Оставить заявку"
         >
           <span>Заявка</span>
           <ArrowUpRight className="h-4 w-4 shrink-0" />
-        </a>
+        </Link>
       </div>
     </div>
   );

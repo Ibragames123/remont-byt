@@ -25,18 +25,30 @@ export function SmoothScroll() {
     };
     rafId = requestAnimationFrame(raf);
 
-    // Плавный переход к якорям через Lenis
+    // Плавный переход к якорям через Lenis (и #id, и /#id на этой же странице)
     const handleAnchorClick = (event: MouseEvent) => {
       const target = event.target as HTMLElement | null;
-      const anchor = target?.closest<HTMLAnchorElement>('a[href^="#"]');
+      const anchor = target?.closest<HTMLAnchorElement>("a[href]");
       if (!anchor) return;
-      const id = anchor.getAttribute("href");
-      if (!id || id === "#") return;
-      const element = document.querySelector(id);
+      const url = new URL(anchor.href, window.location.href);
+      if (url.origin !== window.location.origin) return;
+      if (url.pathname !== window.location.pathname) return; // на другую страницу — обычная навигация
+      if (!url.hash || url.hash === "#") return;
+      const element = document.querySelector(url.hash);
       if (!element) return;
       event.preventDefault();
       lenis.scrollTo(element as HTMLElement, { offset: -84 });
     };
+
+    // Переход с другой страницы по ссылке вида /#uslugi: после загрузки прокрутить к якорю
+    if (window.location.hash.length > 1) {
+      const initialTarget = document.querySelector(window.location.hash);
+      if (initialTarget) {
+        requestAnimationFrame(() => {
+          lenis.scrollTo(initialTarget as HTMLElement, { offset: -84 });
+        });
+      }
+    }
 
     document.addEventListener("click", handleAnchorClick);
 
