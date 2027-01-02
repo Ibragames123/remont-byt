@@ -28,6 +28,7 @@ function ReviewCard({
       className={`flex h-full flex-col rounded-2xl border border-border/80 bg-card p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand/35 hover:shadow-lift ${className}`}
     >
       <div
+        role="img"
         className="flex items-center gap-0.5 text-amber-500"
         aria-label={`Оценка ${review.rating} из 5`}
       >

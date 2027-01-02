@@ -218,7 +218,7 @@ export function ReviewsAdmin() {
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <div className="flex gap-0.5 text-amber-500" aria-label={`Оценка ${review.rating} из 5`}>
+                  <div role="img" className="flex gap-0.5 text-amber-500" aria-label={`Оценка ${review.rating} из 5`}>
                     {Array.from({ length: review.rating }).map((_, i) => (
                       <Star key={i} className="h-4 w-4 fill-current" />
                     ))}
@@ -348,7 +348,7 @@ export function ReviewsAdmin() {
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <div className="flex gap-0.5 text-amber-500" aria-label={`Оценка ${review.rating} из 5`}>
+                  <div role="img" className="flex gap-0.5 text-amber-500" aria-label={`Оценка ${review.rating} из 5`}>
                     {Array.from({ length: review.rating }).map((_, i) => (
                       <Star key={i} className="h-4 w-4 fill-current" />
                     ))}
