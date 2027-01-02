@@ -3,9 +3,10 @@ import type { NextConfig } from "next";
 const isDev = process.env.NODE_ENV === "development";
 // В dev-режиме React использует eval() для отладки (ошибки без этого CSP блокирует) —
 // в production eval не нужен, поэтому 'unsafe-eval' добавляем только для разработки.
+// mc.yandex.ru нужен Яндекс Метрике (tag.js и отправка событий).
 const scriptSrc = isDev
-  ? "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:"
-  : "script-src 'self' 'unsafe-inline'";
+  ? "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://mc.yandex.ru"
+  : "script-src 'self' 'unsafe-inline' https://mc.yandex.ru";
 
 const securityHeaders = [
   {
@@ -31,9 +32,9 @@ const securityHeaders = [
       "default-src 'self'",
       scriptSrc,
       "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob:",
+      "img-src 'self' data: blob: https://mc.yandex.ru",
       "font-src 'self' data:",
-      "connect-src 'self' ws: wss:",
+      "connect-src 'self' ws: wss: https://mc.yandex.ru",
       "frame-ancestors 'self'",
       "base-uri 'self'",
       "form-action 'self'",

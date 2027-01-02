@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { trackMetrikaGoal } from "@/components/yandex-metrika";
 
 const DISTRICT_OPTIONS = [
   "",
@@ -68,6 +69,7 @@ export function ReviewForm() {
       if (!response.ok) {
         throw new Error(data.error ?? "Не удалось отправить отзыв");
       }
+      trackMetrikaGoal("review_submit");
       setSubmitted(true);
     } catch (err) {
       setError(
