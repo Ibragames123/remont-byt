@@ -1,25 +1,21 @@
 import { NextResponse } from "next/server";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import path from "node:path";
 import { timingSafeEqual } from "node:crypto";
 import { z } from "zod";
+import {
+  accentForIndex,
+  makeInitials,
+  pendingToStoredReview,
+  readPendingReviews,
+  readReviews,
+  writePendingReviews,
+  writeReviews,
+  type StoredReview,
+} from "@/lib/reviews-store";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const DATA_DIR = path.join(process.cwd(), "data");
-const REVIEWS_FILE = path.join(DATA_DIR, "reviews.json");
-
-const ACCENTS = [
-  "bg-[#E8EEF8] text-[#2B4A78] dark:bg-[#2B4A78]/35 dark:text-[#BCD0F0]",
-  "bg-[#FDEEE5] text-[#A54E23] dark:bg-[#A54E23]/35 dark:text-[#F5C6A8]",
-  "bg-[#E6F2EE] text-[#266656] dark:bg-[#266656]/35 dark:text-[#A9DCCB]",
-  "bg-[#F0EBF8] text-[#5A4382] dark:bg-[#5A4382]/40 dark:text-[#CDBCEC]",
-  "bg-[#FBECEF] text-[#9A3B52] dark:bg-[#9A3B52]/35 dark:text-[#F0B9C6]",
-  "bg-[#EAF1F8] text-[#335D87] dark:bg-[#335D87]/35 dark:text-[#B4CFEA]",
-];
-
-const reviewSchema = z.object({
+const manualReviewSchema = z.object({
   name: z.string().trim().min(2).max(60),
   district: z.string().trim().min(2).max(80),
   date: z.string().trim().min(4).max(40),
@@ -27,16 +23,12 @@ const reviewSchema = z.object({
   text: z.string().trim().min(10).max(1000),
 });
 
-export interface StoredReview {
-  id: string;
-  name: string;
-  initials: string;
-  district: string;
-  date: string;
-  rating: number;
-  text: string;
-  accent: string;
-}
+const approveSchema = z.object({
+  id: z.string().min(1),
+});
+
+export type { StoredReview };
+export type { PendingReview } from "@/lib/reviews-store";
 
 function isAuthorized(request: Request): boolean {
   const expected = process.env.ADMIN_REVIEW_TOKEN;
@@ -58,35 +50,18 @@ function authGuard(request: Request): NextResponse | null {
   return null;
 }
 
-async function readReviews(): Promise<StoredReview[]> {
-  try {
-    const parsed = JSON.parse(await readFile(REVIEWS_FILE, "utf8"));
-    return Array.isArray(parsed) ? (parsed as StoredReview[]) : [];
-  } catch {
-    return [];
-  }
-}
-
-async function writeReviews(reviews: StoredReview[]) {
-  await mkdir(DATA_DIR, { recursive: true });
-  await writeFile(REVIEWS_FILE, JSON.stringify(reviews, null, 2), "utf8");
-}
-
-function makeInitials(name: string): string {
-  const letters = name
-    .replace(/[^\p{L}\s-]/gu, " ")
-    .split(/[\s-]+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((word) => word[0]?.toUpperCase() ?? "")
-    .join("");
-  return letters || "?";
+async function stateResponse(status = 200) {
+  const [reviews, pendingReviews] = await Promise.all([
+    readReviews(),
+    readPendingReviews(),
+  ]);
+  return NextResponse.json({ reviews, pendingReviews }, { status });
 }
 
 export async function GET(request: Request) {
   const denied = authGuard(request);
   if (denied) return denied;
-  return NextResponse.json({ reviews: await readReviews() });
+  return stateResponse();
 }
 
 export async function POST(request: Request) {
@@ -100,7 +75,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Некорректный запрос" }, { status: 400 });
   }
 
-  const parsed = reviewSchema.safeParse(body);
+  const parsed = manualReviewSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
       { error: "Проверьте поля формы", fieldErrors: parsed.error.flatten().fieldErrors },
@@ -117,25 +92,65 @@ export async function POST(request: Request) {
     date: parsed.data.date,
     rating: parsed.data.rating,
     text: parsed.data.text,
-    accent: ACCENTS[reviews.length % ACCENTS.length],
+    accent: accentForIndex(reviews.length),
   };
 
-  const next = [review, ...reviews];
-  await writeReviews(next);
-  return NextResponse.json({ reviews: next }, { status: 201 });
+  await writeReviews([review, ...reviews]);
+  return stateResponse(201);
+}
+
+/** Публикация отзыва, который клиент оставил сам через форму на сайте. */
+export async function PATCH(request: Request) {
+  const denied = authGuard(request);
+  if (denied) return denied;
+
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Некорректный запрос" }, { status: 400 });
+  }
+
+  const parsed = approveSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json({ error: "Не указан отзыв" }, { status: 400 });
+  }
+
+  const pendingReviews = await readPendingReviews();
+  const pending = pendingReviews.find((review) => review.id === parsed.data.id);
+  if (!pending) {
+    return NextResponse.json({ error: "Отзыв уже обработан или не найден" }, { status: 404 });
+  }
+
+  const reviews = await readReviews();
+  const stored = pendingToStoredReview(pending, reviews.length);
+
+  await writeReviews([stored, ...reviews]);
+  await writePendingReviews(
+    pendingReviews.filter((review) => review.id !== pending.id)
+  );
+  return stateResponse();
 }
 
 export async function DELETE(request: Request) {
   const denied = authGuard(request);
   if (denied) return denied;
 
-  const id = new URL(request.url).searchParams.get("id");
+  const url = new URL(request.url);
+  const id = url.searchParams.get("id");
   if (!id) {
     return NextResponse.json({ error: "Не указан id отзыва" }, { status: 400 });
   }
 
+  if (url.searchParams.get("pending") === "1") {
+    const pendingReviews = await readPendingReviews();
+    await writePendingReviews(
+      pendingReviews.filter((review) => review.id !== id)
+    );
+    return stateResponse();
+  }
+
   const reviews = await readReviews();
-  const next = reviews.filter((review) => review.id !== id);
-  await writeReviews(next);
-  return NextResponse.json({ reviews: next });
+  await writeReviews(reviews.filter((review) => review.id !== id));
+  return stateResponse();
 }

@@ -1,12 +1,24 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Loader2, Star, Trash2 } from "lucide-react";
+import { Check, Loader2, Star, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import type { StoredReview } from "@/app/api/admin/reviews/route";
+import type { PendingReview, StoredReview } from "@/lib/reviews-store";
+
+function formatPendingDate(value: string): string {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return date.toLocaleDateString("ru-RU", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
 
 function formatDateInput(value: string): string {
   if (!value) return "";
@@ -20,6 +32,7 @@ function formatDateInput(value: string): string {
 export function ReviewsAdmin() {
   const [token, setToken] = useState("");
   const [reviews, setReviews] = useState<StoredReview[] | null>(null);
+  const [pendingReviews, setPendingReviews] = useState<PendingReview[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -46,6 +59,14 @@ export function ReviewsAdmin() {
     return data;
   }
 
+  function applyState(data: {
+    reviews?: StoredReview[];
+    pendingReviews?: PendingReview[];
+  }) {
+    if (Array.isArray(data.reviews)) setReviews(data.reviews);
+    if (Array.isArray(data.pendingReviews)) setPendingReviews(data.pendingReviews);
+  }
+
   async function load(event?: FormEvent) {
     event?.preventDefault();
     setError(null);
@@ -53,6 +74,7 @@ export function ReviewsAdmin() {
     try {
       const data = await request("/api/admin/reviews");
       setReviews(data.reviews ?? []);
+      setPendingReviews(data.pendingReviews ?? []);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Не удалось войти");
       setReviews(null);
@@ -76,13 +98,40 @@ export function ReviewsAdmin() {
           text,
         }),
       });
-      setReviews(data.reviews ?? []);
+      applyState(data);
       setName("");
       setText("");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Не удалось сохранить отзыв");
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function approvePendingReview(id: string) {
+    setError(null);
+    try {
+      const data = await request("/api/admin/reviews", {
+        method: "PATCH",
+        body: JSON.stringify({ id }),
+      });
+      applyState(data);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Не удалось опубликовать отзыв");
+    }
+  }
+
+  async function rejectPendingReview(id: string) {
+    if (!window.confirm("Отклонить этот отзыв? Клиент его больше не увидит.")) return;
+    setError(null);
+    try {
+      const data = await request(
+        `/api/admin/reviews?id=${encodeURIComponent(id)}&pending=1`,
+        { method: "DELETE" }
+      );
+      applyState(data);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Не удалось отклонить отзыв");
     }
   }
 
@@ -93,7 +142,7 @@ export function ReviewsAdmin() {
       const data = await request(`/api/admin/reviews?id=${encodeURIComponent(id)}`, {
         method: "DELETE",
       });
-      setReviews(data.reviews ?? []);
+      applyState(data);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Не удалось удалить отзыв");
     }
@@ -138,10 +187,10 @@ export function ReviewsAdmin() {
         Настоящие отзывы на сайте
       </h1>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-        Вставляйте сюда тексты с Яндекс Карт или от клиентов. Сохранили — отзыв сразу
-        появился на сайте в блоке «Отзывы», ничего пересобирать и деплоить не нужно.
-        Демонстрационные карточки ниже настоящих можно убрать позже, когда наберется
-        своих.
+        Сначала проверяйте новые отзывы, которые клиенты сами оставили через форму
+        на сайте. Здесь же можно вручную добавить текст с Яндекс Карт или присланный
+        клиентом: после публикации отзыв сразу виден в блоке «Отзывы», ничего
+        пересобирать и деплоить не нужно.
       </p>
 
       {error && (
@@ -152,6 +201,63 @@ export function ReviewsAdmin() {
           {error}
         </p>
       )}
+
+      <h2 className="mt-10 text-lg font-extrabold text-foreground">
+        Новые отзывы с сайта ({pendingReviews.length})
+      </h2>
+      {pendingReviews.length === 0 ? (
+        <p className="mt-3 rounded-2xl border border-dashed border-border p-5 text-sm text-muted-foreground">
+          Пока никто не оставил отзыв через форму на сайте.
+        </p>
+      ) : (
+        <div className="mt-4 grid gap-4">
+          {pendingReviews.map((review) => (
+            <article
+              key={review.id}
+              className="rounded-2xl border border-amber-500/30 bg-card p-5 shadow-card"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <div className="flex gap-0.5 text-amber-500" aria-label={`Оценка ${review.rating} из 5`}>
+                    {Array.from({ length: review.rating }).map((_, i) => (
+                      <Star key={i} className="h-4 w-4 fill-current" />
+                    ))}
+                  </div>
+                  <p className="mt-2 text-sm font-extrabold text-foreground">{review.name}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {review.district} · {formatPendingDate(review.createdAt)}
+                  </p>
+                  {review.phone && (
+                    <p className="mt-1 text-xs font-semibold text-muted-foreground">
+                      Телефон (не публикуется): {review.phone}
+                    </p>
+                  )}
+                </div>
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-foreground/80">«{review.text}»</p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Button type="button" size="sm" onClick={() => approvePendingReview(review.id)}>
+                  <Check className="h-4 w-4" />
+                  Опубликовать
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => rejectPendingReview(review.id)}
+                >
+                  <X className="h-4 w-4 text-red-500" />
+                  Отклонить
+                </Button>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+
+      <h2 className="mt-12 text-lg font-extrabold text-foreground">
+        Добавить вручную — например, скопировать с Яндекс Карт
+      </h2>
 
       <form
         onSubmit={addReview}

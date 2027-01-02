@@ -1,8 +1,8 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { Star } from "lucide-react";
 import { REVIEWS } from "@/lib/constants";
 import { Reveal } from "@/components/reveal";
+import { ReviewForm } from "@/components/sections/review-form";
+import { readReviews } from "@/lib/reviews-store";
 
 type ReviewItem = {
   id?: string;
@@ -22,14 +22,11 @@ type ReviewItem = {
  */
 async function loadCustomReviews(): Promise<ReviewItem[]> {
   try {
-    const parsed: unknown = JSON.parse(
-      await readFile(path.join(process.cwd(), "data", "reviews.json"), "utf8")
-    );
-    if (!Array.isArray(parsed)) return [];
+    const parsed = await readReviews();
 
     return parsed.flatMap((item) => {
       if (!item || typeof item !== "object") return [];
-      const review = item as Record<string, unknown>;
+      const review = item as unknown as Record<string, unknown>;
       if (
         typeof review.name !== "string" ||
         typeof review.text !== "string" ||
@@ -62,14 +59,84 @@ async function loadCustomReviews(): Promise<ReviewItem[]> {
   }
 }
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://remont-byt-stavropol.ru";
+
+const RUSSIAN_MONTHS: Record<string, string> = {
+  января: "01",
+  февраля: "02",
+  марта: "03",
+  апреля: "04",
+  мая: "05",
+  июня: "06",
+  июля: "07",
+  августа: "08",
+  сентября: "09",
+  октября: "10",
+  ноября: "11",
+  декабря: "12",
+};
+
+/** «20 декабря 2026» -> «2026-12-20» для микроразметки. */
+function toIsoDate(date: string): string | undefined {
+  const match = date.trim().match(/^(\d{1,2})\s+([а-яё]+)\s+(\d{4})$/i);
+  if (!match) return undefined;
+  const month = RUSSIAN_MONTHS[match[2].toLowerCase()];
+  if (!month) return undefined;
+  return `${match[3]}-${month}-${match[1].padStart(2, "0")}`;
+}
+
 export async function Reviews() {
   const customReviews = await loadCustomReviews();
   const reviews: ReviewItem[] = [...customReviews, ...REVIEWS];
   const averageRating =
     reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length;
 
+  // В микроразметку попадают только настоящие опубликованные отзывы с сервера.
+  // Демонстрационные карточки из кода в AggregateRating не включаем.
+  const customAverageRating =
+    customReviews.length > 0
+      ? customReviews.reduce((sum, review) => sum + review.rating, 0) /
+        customReviews.length
+      : 0;
+  const reviewsStructuredData =
+    customReviews.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "LocalBusiness",
+          "@id": `${SITE_URL}/#business`,
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: customAverageRating.toFixed(1),
+            reviewCount: String(customReviews.length),
+          },
+          review: customReviews.map((review) => {
+            const isoDate = toIsoDate(review.date);
+            return {
+              "@type": "Review",
+              author: { "@type": "Person", name: review.name },
+              ...(isoDate ? { datePublished: isoDate } : {}),
+              reviewRating: {
+                "@type": "Rating",
+                ratingValue: String(review.rating),
+                bestRating: "5",
+              },
+              reviewBody: review.text,
+            };
+          }),
+        }
+      : null;
+
   return (
     <section id="otzyvy" className="relative scroll-mt-20 overflow-hidden py-16 sm:py-24">
+      {reviewsStructuredData && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(reviewsStructuredData).replaceAll("<", "\u003c"),
+          }}
+        />
+      )}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-40 top-40 h-[340px] w-[340px] rounded-full bg-amber-400/10 blur-[52px] sm:blur-[110px]"
@@ -134,6 +201,8 @@ export async function Reviews() {
             </Reveal>
           ))}
         </div>
+
+        <ReviewForm />
       </div>
     </section>
   );
