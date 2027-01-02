@@ -2,18 +2,8 @@ import { Star } from "lucide-react";
 import { REVIEWS } from "@/lib/constants";
 import { Reveal } from "@/components/reveal";
 import { ReviewForm } from "@/components/sections/review-form";
+import { ReviewsList, type ReviewItem } from "@/components/sections/reviews-list";
 import { readReviews } from "@/lib/reviews-store";
-
-type ReviewItem = {
-  id?: string;
-  name: string;
-  initials: string;
-  district: string;
-  date: string;
-  rating: number;
-  text: string;
-  accent: string;
-};
 
 /**
  * Настоящие отзывы, добавленные мастером через /admin/reviews, живут на сервере
@@ -168,39 +158,7 @@ export async function Reviews() {
           </div>
         </Reveal>
 
-        <div className="mt-10 grid gap-4 sm:mt-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-          {reviews.map((review, index) => (
-            <Reveal key={review.id ?? review.name + review.date} delay={index * 0.05}>
-              <article className="flex h-full flex-col rounded-2xl border border-border/80 bg-card p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand/35 hover:shadow-lift">
-                <div
-                  className="flex items-center gap-0.5 text-amber-500"
-                  aria-label={`Оценка ${review.rating} из 5`}
-                >
-                  {Array.from({ length: review.rating }).map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-current" aria-hidden="true" />
-                  ))}
-                </div>
-                <p className="mt-4 flex-1 text-[14px] leading-[1.7] text-foreground/80 sm:text-[15px]">
-                  «{review.text}»
-                </p>
-                <div className="mt-5 flex items-center gap-3 border-t border-border/70 pt-4">
-                  <span
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-extrabold ${review.accent}`}
-                    aria-hidden="true"
-                  >
-                    {review.initials}
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-sm font-extrabold text-foreground">{review.name}</p>
-                    <p className="truncate text-xs text-muted-foreground">
-                      {review.district} · {review.date}
-                    </p>
-                  </div>
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
+        <ReviewsList reviews={reviews} />
 
         <ReviewForm />
       </div>
