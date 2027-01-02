@@ -1,10 +1,72 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { Star } from "lucide-react";
 import { REVIEWS } from "@/lib/constants";
 import { Reveal } from "@/components/reveal";
 
-export function Reviews() {
+type ReviewItem = {
+  id?: string;
+  name: string;
+  initials: string;
+  district: string;
+  date: string;
+  rating: number;
+  text: string;
+  accent: string;
+};
+
+/**
+ * Настоящие отзывы, добавленные мастером через /admin/reviews, живут на сервере
+ * в data/reviews.json и показываются перед демонстрационными из кода.
+ * Так новые отзывы появляются на сайте без правок кода и деплоя.
+ */
+async function loadCustomReviews(): Promise<ReviewItem[]> {
+  try {
+    const parsed: unknown = JSON.parse(
+      await readFile(path.join(process.cwd(), "data", "reviews.json"), "utf8")
+    );
+    if (!Array.isArray(parsed)) return [];
+
+    return parsed.flatMap((item) => {
+      if (!item || typeof item !== "object") return [];
+      const review = item as Record<string, unknown>;
+      if (
+        typeof review.name !== "string" ||
+        typeof review.text !== "string" ||
+        typeof review.district !== "string" ||
+        typeof review.date !== "string"
+      ) {
+        return [];
+      }
+      return [
+        {
+          id: typeof review.id === "string" ? review.id : undefined,
+          name: review.name,
+          initials: typeof review.initials === "string" ? review.initials : "—",
+          district: review.district,
+          date: review.date,
+          rating:
+            typeof review.rating === "number"
+              ? Math.min(5, Math.max(1, review.rating))
+              : 5,
+          text: review.text,
+          accent:
+            typeof review.accent === "string"
+              ? review.accent
+              : REVIEWS[0].accent,
+        },
+      ];
+    });
+  } catch {
+    return [];
+  }
+}
+
+export async function Reviews() {
+  const customReviews = await loadCustomReviews();
+  const reviews: ReviewItem[] = [...customReviews, ...REVIEWS];
   const averageRating =
-    REVIEWS.reduce((sum, review) => sum + review.rating, 0) / REVIEWS.length;
+    reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length;
 
   return (
     <section id="otzyvy" className="relative scroll-mt-20 overflow-hidden py-16 sm:py-24">
@@ -40,8 +102,8 @@ export function Reviews() {
         </Reveal>
 
         <div className="mt-10 grid gap-4 sm:mt-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-          {REVIEWS.map((review, index) => (
-            <Reveal key={review.name + review.date} delay={index * 0.05}>
+          {reviews.map((review, index) => (
+            <Reveal key={review.id ?? review.name + review.date} delay={index * 0.05}>
               <article className="flex h-full flex-col rounded-2xl border border-border/80 bg-card p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand/35 hover:shadow-lift">
                 <div
                   className="flex items-center gap-0.5 text-amber-500"
