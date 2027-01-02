@@ -19,18 +19,12 @@ export type ReviewItem = {
 function ReviewCard({
   review,
   className = "",
-  ariaHidden = false,
-  loopPoint = false,
 }: {
   review: ReviewItem;
   className?: string;
-  ariaHidden?: boolean;
-  loopPoint?: boolean;
 }) {
   return (
     <article
-      aria-hidden={ariaHidden || undefined}
-      data-loop-point={loopPoint || undefined}
       className={`flex h-full flex-col rounded-2xl border border-border/80 bg-card p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand/35 hover:shadow-lift ${className}`}
     >
       <div
@@ -62,21 +56,31 @@ function ReviewCard({
   );
 }
 
+const CARD_CLASS = "w-[85vw] max-w-[340px] shrink-0 sm:w-[340px]";
+
 /**
  * Список отзывов в двух режимах:
  * - по умолчанию горизонтальная лента во всю ширину экрана с автопрокруткой
  *   (не тянет страницу вниз);
  * - «Раскрыть все отзывы» — обычная сетка, «Свернуть» возвращает ленту.
  *
- * Автопрокрутка — программная прокрутка контейнера с дублированием набора:
- * когда прокрутка доходит до второй копии, контейнер бесшовно прыгает в начало.
- * Наведение, касание, фокус и ручная прокрутка ставят автопрокрутку на паузу.
+ * Лента двигается transform'ом по продублированному набору отзывов: дойдя до
+ * второй копии, смещение бесшовно сбрасывается в начало. Автопрокрутка встаёт
+ * на паузу при наведении курсора (и сразу продолжается, когда курсор убрали)
+ * и при перетаскивании. Ленту можно тянуть мышью или
+ * пальцем вбок; вертикальная прокрутка страницы при этом не ломается.
  */
 export function ReviewsList({ reviews }: { reviews: ReviewItem[] }) {
   const [expanded, setExpanded] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const pausedRef = useRef(false);
+
+  const trackRef = useRef<HTMLDivElement>(null);
+  const groupRef = useRef<HTMLDivElement>(null);
+  const offsetRef = useRef(0);
+  const hoverRef = useRef(false);
+  const dragRef = useRef<{ id: number; startX: number; startOffset: number } | null>(
+    null
+  );
   const resumeAtRef = useRef(0);
 
   useEffect(() => {
@@ -87,19 +91,20 @@ export function ReviewsList({ reviews }: { reviews: ReviewItem[] }) {
     return () => query.removeEventListener("change", listener);
   }, []);
 
-  useEffect(() => {
-    if (expanded || reducedMotion || reviews.length < 2) return;
-    const viewport = viewportRef.current;
-    if (!viewport) return;
+  function applyTransform() {
+    const track = trackRef.current;
+    const loop = groupRef.current?.offsetWidth ?? 0;
+    if (loop > 0) {
+      offsetRef.current = ((offsetRef.current % loop) + loop) % loop;
+    }
+    if (track) {
+      track.style.transform = `translate3d(${-offsetRef.current}px, 0, 0)`;
+    }
+  }
 
-    let visible = true;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting;
-      },
-      { threshold: 0.05 }
-    );
-    observer.observe(viewport);
+  useEffect(() => {
+    if (expanded) return;
+    applyTransform();
 
     let rafId = 0;
     let lastTime = performance.now();
@@ -107,36 +112,47 @@ export function ReviewsList({ reviews }: { reviews: ReviewItem[] }) {
       const dt = Math.min(now - lastTime, 50);
       lastTime = now;
 
-      if (
-        visible &&
-        !document.hidden &&
-        !pausedRef.current &&
-        Date.now() >= resumeAtRef.current
-      ) {
-        viewport.scrollLeft += dt * 0.035;
-        const marker = viewport.querySelector<HTMLElement>("[data-loop-point='true']");
-        const loopPoint = marker?.offsetLeft ?? 0;
-        if (loopPoint > 0 && viewport.scrollLeft >= loopPoint) {
-          viewport.scrollLeft -= loopPoint;
-        }
+      const paused =
+        hoverRef.current ||
+        dragRef.current !== null ||
+        Date.now() < resumeAtRef.current;
+
+      if (!reducedMotion && !paused && !document.hidden) {
+        // ~55 px/s: карточка проходит за 6–7 секунд, движение заметно, но не дёргает
+        offsetRef.current += dt * 0.055;
+        applyTransform();
       }
       rafId = requestAnimationFrame(step);
     };
     rafId = requestAnimationFrame(step);
 
-    return () => {
-      cancelAnimationFrame(rafId);
-      observer.disconnect();
-    };
+    return () => cancelAnimationFrame(rafId);
+    // applyTransform читает только рефы и не зависит от пропсов, кроме длины списка
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [expanded, reducedMotion, reviews.length]);
 
-  const pauseAutoScroll = () => {
-    pausedRef.current = true;
-  };
-  const resumeAutoScroll = (delayMs = 2500) => {
-    pausedRef.current = false;
-    resumeAtRef.current = Date.now() + delayMs;
-  };
+  function handlePointerDown(event: React.PointerEvent<HTMLDivElement>) {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    dragRef.current = {
+      id: event.pointerId,
+      startX: event.clientX,
+      startOffset: offsetRef.current,
+    };
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+  }
+
+  function handlePointerMove(event: React.PointerEvent<HTMLDivElement>) {
+    const drag = dragRef.current;
+    if (!drag || drag.id !== event.pointerId) return;
+    offsetRef.current = drag.startOffset + (drag.startX - event.clientX);
+    applyTransform();
+  }
+
+  function endDrag(event: React.PointerEvent<HTMLDivElement>) {
+    if (dragRef.current?.id !== event.pointerId) return;
+    dragRef.current = null;
+    resumeAtRef.current = Date.now() + 1500;
+  }
 
   return (
     <>
@@ -150,44 +166,47 @@ export function ReviewsList({ reviews }: { reviews: ReviewItem[] }) {
         </div>
       ) : (
         <div
-          ref={viewportRef}
           role="region"
-          aria-label="Отзывы клиентов. Горизонтальная лента, можно прокручивать вручную"
-          tabIndex={0}
-          className="relative ml-[calc(50%_-_50vw)] mt-10 w-screen max-w-[100vw] overflow-x-auto overflow-y-hidden px-5 pb-2 [scrollbar-width:none] [touch-action:pan-x_pan-y] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:mt-12 [&::-webkit-scrollbar]:hidden"
+          aria-label="Отзывы клиентов. Горизонтальная лента: движется сама, останавливается под курсором, можно тянуть вручную"
+          className="relative ml-[calc(50%_-_50vw)] mt-10 w-screen max-w-[100vw] cursor-grab select-none overflow-hidden px-5 pb-2 active:cursor-grabbing sm:mt-12 [touch-action:pan-y]"
           onPointerEnter={(event) => {
-            if (event.pointerType !== "touch") pauseAutoScroll();
+            if (event.pointerType !== "touch") hoverRef.current = true;
           }}
           onPointerLeave={(event) => {
-            // Курсор убрали с ленты — автопрокрутка почти сразу продолжается
-            if (event.pointerType !== "touch") resumeAutoScroll(300);
+            if (event.pointerType !== "touch") hoverRef.current = false;
           }}
-          onPointerDown={pauseAutoScroll}
-          onPointerUp={() => resumeAutoScroll(1500)}
-          onPointerCancel={() => resumeAutoScroll(1500)}
-          onFocus={pauseAutoScroll}
-          onBlur={() => resumeAutoScroll(800)}
-          onWheel={() => {
-            resumeAtRef.current = Date.now() + 2000;
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          onWheel={(event) => {
+            // Горизонтальный жест тачпада листает ленту; вертикаль остаётся странице
+            if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
+              offsetRef.current += event.deltaX;
+              applyTransform();
+              resumeAtRef.current = Date.now() + 1500;
+            }
           }}
         >
-          <div className="flex w-max gap-4 pr-5 lg:gap-5">
-            {reviews.map((review) => (
-              <ReviewCard
-                key={review.id ?? `${review.name}-${review.date}`}
-                review={review}
-                className="w-[85vw] max-w-[340px] shrink-0 sm:w-[340px]"
-              />
-            ))}
-            {reviews.map((review, index) => (
-              <ReviewCard
-                key={`dup-${review.id ?? `${review.name}-${review.date}`}`}
-                review={review}
-                ariaHidden
-                loopPoint={index === 0}
-                className="w-[85vw] max-w-[340px] shrink-0 sm:w-[340px]"
-              />
-            ))}
+          <div ref={trackRef} className="flex w-max will-change-transform">
+            <div ref={groupRef} className="flex shrink-0 gap-4 pr-4 lg:gap-5 lg:pr-5">
+              {reviews.map((review) => (
+                <ReviewCard
+                  key={review.id ?? `${review.name}-${review.date}`}
+                  review={review}
+                  className={CARD_CLASS}
+                />
+              ))}
+            </div>
+            <div aria-hidden="true" className="flex shrink-0 gap-4 pr-4 lg:gap-5 lg:pr-5">
+              {reviews.map((review) => (
+                <ReviewCard
+                  key={`dup-${review.id ?? `${review.name}-${review.date}`}`}
+                  review={review}
+                  className={CARD_CLASS}
+                />
+              ))}
+            </div>
           </div>
         </div>
       )}
