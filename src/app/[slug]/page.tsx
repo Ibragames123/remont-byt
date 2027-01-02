@@ -39,12 +39,18 @@ export async function generateMetadata({
       description: service.seoDescription,
       images: [
         {
-          url: "/images/appliances-hero.jpg",
-          width: 720,
-          height: 1280,
-          alt: "Бытовая техника на дому в Ставрополе и Михайловске",
+          url: service.image,
+          width: 1248,
+          height: 832,
+          alt: service.imageAlt,
         },
       ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: service.seoTitle,
+      description: service.seoDescription,
+      images: [service.image],
     },
   };
 }

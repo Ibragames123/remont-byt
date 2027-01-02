@@ -45,6 +45,14 @@ export const metadata: Metadata = {
       },
     ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title:
+      "Ремонт бытовой техники на дому в Ставрополе и Михайловске — выезд и диагностика бесплатно",
+    description:
+      "8 лет опыта · Гарантия 3 месяцев · Мастер приедет в день обращения. Выезд и диагностика — 0 ₽, стоимость ремонта после осмотра.",
+    images: ["/images/appliances-hero.jpg"],
+  },
   robots: {
     index: true,
     follow: true,
