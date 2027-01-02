@@ -9,7 +9,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-gradient-to-b from-[#EE743C] to-brand text-white shadow-glow-brand hover:from-brand hover:to-brand-hover hover:-translate-y-0.5 active:translate-y-0",
+          "bg-gradient-to-b from-[#EE743C] to-[#F0763A] text-[#231006] shadow-glow-brand hover:from-[#F58A50] hover:to-[#F0763A] hover:-translate-y-0.5 active:translate-y-0",
         ink: "bg-ink text-white shadow-card hover:bg-ink-soft hover:-translate-y-0.5",
         outline:
           "border border-border bg-card text-foreground shadow-sm hover:border-brand/40 hover:bg-muted",

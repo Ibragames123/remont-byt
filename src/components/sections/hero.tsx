@@ -303,7 +303,7 @@ export function Hero() {
                 data-float
                 className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/[0.09] p-4 shadow-glass backdrop-blur-xl"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#F0763A] to-[#D6541E] text-white shadow-glow-brand">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#F0763A] to-[#D6541E] text-[#231006] shadow-glow-brand">
                   <Clock3 className="h-5 w-5" strokeWidth={2.3} />
                 </span>
                 <div className="leading-snug">
