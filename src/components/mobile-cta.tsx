@@ -26,7 +26,7 @@ export function MobileCTA() {
         </a>
         <Link
           href="/#zayavka"
-          className="flex h-12 min-w-0 flex-1 items-center justify-center gap-1 rounded-xl bg-brand px-1.5 text-[13px] font-bold text-white transition-transform active:scale-[0.98]"
+          className="flex h-12 min-w-0 flex-1 items-center justify-center gap-1 rounded-xl bg-gradient-to-b from-[#EE743C] to-[#F0763A] px-1.5 text-[13px] font-bold text-[#231006] transition-transform active:scale-[0.98]"
           aria-label="Оставить заявку"
         >
           <span>Заявка</span>

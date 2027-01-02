@@ -68,7 +68,7 @@ export function CtaForm() {
               <ul className="mt-7 space-y-3">
                 {REASSURANCE.map((item) => (
                   <li key={item} className="flex items-center gap-2.5 text-sm font-medium text-white/90">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#F0763A] to-[#D6541E] text-white shadow-glow-brand">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#F0763A] to-[#D6541E] text-[#231006] shadow-glow-brand">
                       <Check className="h-3.5 w-3.5" strokeWidth={3} />
                     </span>
                     {item}
