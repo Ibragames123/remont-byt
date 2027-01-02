@@ -283,6 +283,7 @@ export function Hero() {
                   alt="Современная бытовая техника — стиральная машина, холодильник, посудомоечная машина и духовой шкаф в тёмной студии с неоновой подсветкой"
                   fill
                   priority
+                  fetchPriority="high"
                   sizes="(max-width: 1024px) 92vw, 42vw"
                   className="object-cover object-center"
                 />

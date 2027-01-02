@@ -77,6 +77,13 @@ sudo nginx -t && sudo systemctl reload nginx
 sudo certbot --nginx -d ваш-домен.ru -d www.ваш-домен.ru
 sudo systemctl enable --now certbot.timer  # автообновление сертификата
 
+# Включите HTTP/2 в блоке 443 того же конфига (иначе сайт отдаётся по HTTP/1.1
+# и Lighthouse показывает "Современная версия HTTP" с потерей ~200 мс):
+#   sudo nano /etc/nginx/sites-available/remont-byt
+# в server-блок с `listen 443 ssl` добавьте строку:  http2 on;
+sudo nginx -t && sudo systemctl reload nginx
+curl -s -o /dev/null -w '%{http_version} %{http_code}\n' https://ваш-домен.ru  # ожидается "2 200"
+
 # Файрвол: только SSH, HTTP и HTTPS
 sudo ufw allow OpenSSH && sudo ufw allow 'Nginx Full' && sudo ufw enable
 ```

@@ -2,6 +2,8 @@
 # Замените your-domain.ru на реальный домен, затем:
 #   sudo certbot --nginx -d your-domain.ru -d www.your-domain.ru
 # certbot сам добавит HTTPS (блок 443) и редирект с HTTP.
+# После certbot в блоке 443 добавьте строку `http2 on;` (см. DEPLOY.md, шаг 3):
+# без неё сайт отдаётся по HTTP/1.1, и браузер дольше грузит CSS/JS/картинки.
 server {
     listen 80;
     server_name your-domain.ru www.your-domain.ru;
