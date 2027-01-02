@@ -17,14 +17,15 @@ import {
 } from "lucide-react";
 import { animate, stagger, type JSAnimation } from "animejs";
 import { CONTACT, whatsappLink } from "@/lib/constants";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { MaxIcon } from "@/components/icons/max-icon";
 
-const APPLIANCES: { icon: LucideIcon; label: string; aria: string }[] = [
-  { icon: WashingMachine, label: "Стиралки", aria: "Ремонт стиральных машин" },
-  { icon: Refrigerator, label: "Холодильники", aria: "Ремонт холодильников" },
-  { icon: UtensilsCrossed, label: "Посудомойки", aria: "Ремонт посудомоечных машин" },
-  { icon: CookingPot, label: "Встройка", aria: "Ремонт встраиваемой техники" },
+const APPLIANCES: { icon: LucideIcon; label: string; aria: string; href: string }[] = [
+  { icon: WashingMachine, label: "Стиралки", aria: "Ремонт стиральных машин", href: "/remont-stiralnyh-mashin" },
+  { icon: Refrigerator, label: "Холодильники", aria: "Ремонт холодильников", href: "/remont-holodilnikov" },
+  { icon: UtensilsCrossed, label: "Посудомойки", aria: "Ремонт посудомоечных машин", href: "/remont-posudomoechnyh-mashin" },
+  { icon: CookingPot, label: "Встройка", aria: "Ремонт встраиваемой техники", href: "/remont-vstraivaemoj-tehniki" },
 ];
 
 export function Hero() {
@@ -247,9 +248,9 @@ export function Hero() {
               {APPLIANCES.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <a
+                  <Link
                     key={item.label}
-                    href="#uslugi"
+                    href={item.href}
                     aria-label={item.aria}
                     className="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-white/[0.05] px-3 py-3 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-300/40 hover:bg-white/[0.09]"
                   >
@@ -259,7 +260,7 @@ export function Hero() {
                     <span className="text-left text-[12px] font-bold leading-tight text-white/85">
                       {item.label}
                     </span>
-                  </a>
+                  </Link>
                 );
               })}
             </div>

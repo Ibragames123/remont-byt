@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Menu, MessageCircle, Phone, Wrench, X } from "lucide-react";
 import { CONTACT, whatsappLink } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
@@ -8,10 +9,10 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { MaxIcon } from "@/components/icons/max-icon";
 
 const NAV = [
-  { href: "#uslugi", label: "Услуги" },
-  { href: "#process", label: "Как проходит ремонт" },
-  { href: "#otzyvy", label: "Отзывы" },
-  { href: "#faq", label: "Вопросы" },
+  { href: "/#uslugi", label: "Услуги" },
+  { href: "/#process", label: "Как проходит ремонт" },
+  { href: "/#otzyvy", label: "Отзывы" },
+  { href: "/#faq", label: "Вопросы" },
 ];
 
 export function SiteHeader() {
@@ -34,8 +35,8 @@ export function SiteHeader() {
       }`}
     >
       <div className="container flex h-16 items-center justify-between gap-2 lg:h-20">
-        <a
-          href="#top"
+        <Link
+          href="/"
           className="flex shrink-0 items-center gap-2.5 rounded-lg focus-visible:ring-2 focus-visible:ring-brand"
           aria-label="На главную — ремонт бытовой техники в Ставрополе и Михайловске"
         >
@@ -50,17 +51,17 @@ export function SiteHeader() {
               Ставрополь и Михайловск · 8 лет опыта
             </span>
           </span>
-        </a>
+        </Link>
 
         <nav aria-label="Основная навигация" className="hidden items-center gap-6 xl:gap-7 lg:flex">
           {NAV.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               className="text-sm font-semibold text-foreground/75 transition-colors hover:text-brand"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -79,7 +80,7 @@ export function SiteHeader() {
           </a>
 
           <Button asChild size="sm" className="hidden lg:inline-flex">
-            <a href="#zayavka">Вызвать мастера</a>
+            <Link href="/#zayavka">Вызвать мастера</Link>
           </Button>
 
           <button
@@ -101,20 +102,20 @@ export function SiteHeader() {
         >
           <div className="flex flex-col">
             {NAV.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
                 className="border-b border-border/60 py-3.5 text-base font-semibold text-foreground"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
             <div className="mt-4 flex flex-col gap-2.5">
               <Button asChild>
-                <a href="#zayavka" onClick={() => setMenuOpen(false)}>
+                <Link href="/#zayavka" onClick={() => setMenuOpen(false)}>
                   Вызвать мастера
-                </a>
+                </Link>
               </Button>
               <div className="grid grid-cols-2 gap-2.5">
                 <Button asChild variant="outline" className="w-full">
