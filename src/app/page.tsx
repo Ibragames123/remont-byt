@@ -7,6 +7,9 @@ import { Reviews } from "@/components/sections/reviews";
 import { Faq } from "@/components/sections/faq";
 import { CtaForm } from "@/components/sections/cta-form";
 
+// Главная рендерится на каждый запрос: отзывы читаются из data/reviews.json на сервере
+export const dynamic = "force-dynamic";
+
 export default function HomePage() {
   return (
     <>
